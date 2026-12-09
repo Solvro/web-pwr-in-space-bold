@@ -1,0 +1,48 @@
+name: Publish preview to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Import the initial site source
+        run: |
+          for archive in bold.zip formal.zip; do
+            if [[ -f "$archive" ]]; then
+              unzip -o "$archive"
+              test -f index.html
+              git rm -- "$archive"
+              git add --all
+              git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Import preview source files'
+              git push origin HEAD:main
+            fi
+          done
+      - name: Prepare the static site
+        run: |
+          test -f index.html
+          mkdir -p "$RUNNER_TEMP/preview"
+          git archive HEAD | tar -xf - -C "$RUNNER_TEMP/preview"
+          touch "$RUNNER_TEMP/preview/.nojekyll"
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: ${{ runner.temp }}/preview
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
