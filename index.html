@@ -1,0 +1,1165 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PWr in Space</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE  occasion with a business spine: a launch site at night, briefing a sponsor
+   IDEA   mission control console wrapped around the real R8 Alcyone CAD model
+   PICTURE the 3D rocket on the home view, inspected by scroll and launched on demand
+   COLOUR space black #04070c, cream #e3e6d6 from the livery, Alcyone blue #3d9be0, ignition orange only for fire
+   TYPE   Archivo condensed for big words, Geist for text, Geist Mono for readouts
+   LAYOUT same routes as the current site: home, about, team, projects, join, sponsors, contact, newsletter assets */
+:root{color-scheme:dark;--bg:#04070c;--bg2:#070c14;--ink:#e3e6d6;--mute:#9aa3a8;--soft:#c5cabd;--line:rgba(227,230,214,.14);--blue:#3d9be0;--deep:#123a68;--fire:#ff6a2a;--disp:"Archivo","Arial Narrow",sans-serif;--mono:"Geist Mono",ui-monospace,monospace}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Geist",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit}img{max-width:100%;display:block}
+.band{padding-block:clamp(64px,9vw,120px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.mono{font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+.h2{font-family:var(--disp);font-stretch:62%;font-weight:800;font-size:clamp(44px,7vw,104px);line-height:.92;letter-spacing:-.01em;text-transform:uppercase;margin:0;text-wrap:balance}
+.h2.sm{font-size:clamp(40px,4.8vw,72px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:46px;padding:0 20px;border:1px solid var(--line);border-radius:999px;background:transparent;color:var(--ink);font:500 15px "Geist",sans-serif;text-decoration:none;cursor:pointer;transition:background .2s,border-color .2s,color .2s}
+.btn:hover{border-color:var(--ink)}
+.btn:focus-visible,button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+.btn.solid{background:var(--ink);color:#05080d;border-color:var(--ink)}.btn.solid:hover{background:#fff}
+.view{display:none}.view.on{display:block}
+.rv{transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}.rv.pre{opacity:0;transform:translateY(28px)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.nav{position:fixed;inset:0 0 auto;z-index:60;display:flex;align-items:center;gap:20px;height:64px;padding-inline:max(3vw,16px);transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
+.nav.solid,.nav.sub,.nav.open{background:rgba(4,7,12,.78);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-color:var(--line)}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:700 17px/1 var(--disp);font-stretch:85%;letter-spacing:.02em;white-space:nowrap}
+.logo svg{width:auto;height:40px;display:block;color:var(--ink)}
+.logo:hover svg{color:#fff}
+.links{display:flex;gap:20px;margin-left:auto}
+.links a{text-decoration:none;font-size:14px;color:var(--mute);white-space:nowrap;padding:8px 0;position:relative}
+.links a:hover,.links a[aria-current=page]{color:var(--ink)}
+.links a[aria-current=page]::after{content:"";position:absolute;left:0;right:0;bottom:2px;height:1px;background:var(--blue)}
+.lang{min-width:46px;min-height:38px;border:1px solid var(--line);border-radius:999px;background:none;color:var(--ink);font:500 13px var(--mono);cursor:pointer}
+.lang:hover{border-color:var(--ink)}
+.burger{display:none;margin-left:auto;width:44px;height:44px;border:1px solid var(--line);border-radius:999px;background:none;color:var(--ink);cursor:pointer;align-items:center;justify-content:center}
+.menu{position:fixed;inset:64px 0 0;z-index:59;background:rgba(4,7,12,.97);padding:28px max(5vw,16px);display:none;flex-direction:column;gap:6px;overflow:auto}
+.menu.on{display:flex}
+.menu a{font:800 40px/1.1 var(--disp);font-stretch:62%;text-transform:uppercase;text-decoration:none;padding:6px 0}
+.menu a[aria-current=page]{color:var(--blue)}
+.menu .soc{display:flex;gap:10px;margin-top:22px}
+@media(max-width:1080px){.links{display:none}.burger{display:inline-flex}}
+.side{position:fixed;right:max(1.2vw,10px);top:50%;transform:translateY(-50%);z-index:40;display:flex;flex-direction:column;gap:8px}
+.ico{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border:1px solid var(--line);border-radius:999px;background:rgba(4,7,12,.6);color:var(--ink);text-decoration:none;transition:border-color .2s,color .2s}
+.ico:hover{border-color:var(--blue);color:var(--blue)}
+.ico svg{width:18px;height:18px}
+body.home .side{display:none}
+@media(max-width:1080px){.side{display:none}}
+</style>
+<header class="nav" id="nav">
+  <a class="logo" href="#home" aria-label="PWr in Space"><svg aria-hidden="true" viewBox="0 0 116 42" fill="none" xmlns="http://www.w3.org/2000/svg" > <path d="M37.752 29.6432V18.3122L38.3613 19.1811C40.3346 21.9977 43.4677 23.5236 46.9013 23.3414C48.5691 23.2526 49.4282 23.0273 50.9006 22.2903C52.2758 21.6021 53.7689 20.2809 54.6367 18.9836L55.1847 18.1651V40.9741H53.8056V32.4279H52.0533L52.0198 35.9631L51.9871 39.4994L49.118 35.9631L46.2489 32.4279H43.6463V40.9741H40.7613V32.4279H39.0057V40.9741H37.752V29.6432ZM45.402 37.4299C45.402 35.4804 45.4497 33.9394 45.5079 34.0049C45.5661 34.0704 46.5074 35.2271 47.5984 36.5756C48.6904 37.923 49.946 39.4642 50.3887 40.0005L51.1934 40.9741H45.402V37.4299ZM41.6555 19.8747C41.2638 19.4823 41.4521 19.153 42.3765 18.6118C45.1961 16.9621 45.9586 16.5912 46.5281 16.5936C47.7604 16.5977 47.8857 16.7823 47.2866 17.7174C46.9166 18.2963 46.8999 18.3049 44.684 19.1291C41.768 20.2138 41.9491 20.169 41.6555 19.8747ZM41.4137 18.5776C41.1952 18.3585 41.2263 18.1539 41.5575 17.6263C42.576 16.0014 43.9103 13.5147 43.8626 13.3309C43.8313 13.2118 43.9071 12.9217 44.03 12.6851L44.2542 12.2558L44.1848 12.7889C43.9765 14.3835 45.2488 15.8367 46.8527 15.8384H47.4716L47.0929 16.0702C46.8846 16.1973 46.5138 16.3395 46.2689 16.3851C46.0233 16.4314 44.9113 16.9773 43.7962 17.5983C42.6819 18.2202 41.7241 18.7286 41.6675 18.7286C41.6107 18.7286 41.4968 18.6607 41.4137 18.5776ZM40.1216 17.9325C40.0093 17.6863 40.1304 17.2803 40.8771 15.3876C41.3659 14.1486 41.8078 13.0735 41.8597 12.9984C41.9107 12.9225 42.2274 12.6522 42.5631 12.3972C43.3033 11.8353 43.4572 11.9113 43.5802 12.9008L43.6678 13.6018L42.576 15.505C41.9752 16.5521 41.3467 17.5928 41.1793 17.8175C40.806 18.3169 40.3203 18.3697 40.1216 17.9325ZM45.7672 15.2941C45.4626 15.1332 45.0446 14.76 44.838 14.466C44.4974 13.9816 44.4615 13.8376 44.4615 12.9448C44.4615 12.1455 44.5109 11.893 44.7224 11.6051C45.0134 11.208 47.1807 10.0682 48.9767 9.36801C50.4126 8.80755 50.8935 8.70769 50.9868 8.9516C51.1471 9.36964 50.3799 11.6972 49.3557 13.9008C48.8724 14.9407 48.7733 15.0686 48.2653 15.3147C47.4957 15.688 46.4962 15.68 45.7672 15.2941ZM54.8496 8.31932C53.6819 6.26819 51.3386 4.54015 48.8515 3.89355C47.4582 3.53137 45.3429 3.53464 43.963 3.90071C42.9723 4.16365 41.5717 4.79511 40.8316 5.31301C40.0793 5.83991 38.7106 7.23932 38.2353 7.96921L37.752 8.71178V0H55.1847V4.39937C55.1847 6.81903 55.171 8.79813 55.1535 8.79731C55.1361 8.7965 54.9997 8.58062 54.8496 8.31768V8.31932Z" fill="currentColor" /> <path d="M60.6095 41.1325C58.9584 40.9966 57.3257 40.4667 56.2792 39.728L55.9323 39.4826L56.3351 38.959C56.5567 38.6705 56.7537 38.4125 56.7737 38.3853C56.7938 38.358 57.2499 38.5363 57.7875 38.7824C59.3668 39.5066 60.1764 39.6785 62.0196 39.684C63.2735 39.6865 63.8008 39.6361 64.3025 39.462C65.8306 38.932 66.212 37.446 64.9836 36.8099C64.5991 36.6108 63.248 36.415 61.455 36.2983C58.5214 36.108 57.096 35.6493 56.5808 34.7307C56.0901 33.8564 56.3278 32.4408 57.08 31.7518C57.5491 31.3225 58.5604 30.8679 59.4147 30.7007C60.6374 30.4617 63.5559 30.6039 64.6535 30.9556C65.6338 31.2697 66.6594 31.7582 66.7926 31.974C66.8422 32.053 66.6657 32.3305 66.3899 32.6071L65.8992 33.0978L65.1494 32.7925C63.7505 32.2235 62.8539 32.0467 61.3296 32.0428C60.537 32.0403 59.65 32.1075 59.3604 32.1922C58.637 32.4031 58.0691 32.9028 58.0691 33.328C58.0691 34.2177 58.8332 34.5269 61.5179 34.7268C64.5761 34.9537 65.9272 35.2695 66.7297 35.9466C67.4315 36.5379 67.6932 37.4268 67.4707 38.4667C67.0439 40.4587 64.4891 41.4513 60.6095 41.1317V41.1325ZM96.9098 40.9486C95.3866 40.5289 94.0816 39.497 93.5264 38.2742C93.1252 37.3885 93.1405 35.7722 93.5583 34.9163C94.4365 33.1171 96.3779 32.0882 98.8927 32.0882C100.258 32.0882 101.089 32.2714 102.139 32.8036C102.711 33.0946 103.972 34.1537 103.972 34.3448C103.972 34.3919 103.658 34.5294 103.273 34.6509L102.575 34.8715L101.916 34.4166C101.047 33.8173 100.24 33.5805 99.0181 33.5695C97.154 33.5511 95.8666 34.1746 95.2645 35.3847C94.2635 37.3988 95.6633 39.3556 98.3377 39.6817C99.6409 39.8407 101.282 39.3867 102.254 38.5987L102.605 38.3141L103.296 38.6762L103.986 39.039L103.523 39.5138C102.95 40.102 101.869 40.6903 100.894 40.9447C99.9903 41.1804 97.7603 41.1829 96.9098 40.9494V40.9486ZM69.9838 36.6754V32.3393H73.8261C76.502 32.3393 77.8246 32.3864 78.1841 32.4936C78.9762 32.7309 79.7068 33.5374 79.8959 34.3814C80.1846 35.6771 79.6949 36.8113 78.5903 37.4037C78.1069 37.6634 77.8676 37.685 74.8748 37.7434L71.6772 37.8066L71.6072 41.0118H69.9838V36.6754ZM77.8946 35.8682C78.489 35.2728 78.3685 34.4166 77.6371 34.0379C77.3419 33.8844 76.7199 33.8476 74.4426 33.8476H71.6143V36.2359H77.5279L77.8946 35.8682ZM80.554 40.9175C80.5819 40.8655 81.6386 38.9144 82.9038 36.5811L85.2032 32.3393L86.2785 32.3418L87.3545 32.344L89.6429 36.5899C90.9023 38.9255 91.9321 40.8751 91.9321 40.923C91.9321 40.9711 91.5419 41.0102 91.0643 41.0102H90.1971L89.2192 39.1878L86.2729 39.1542L83.3265 39.1199L82.8319 40.0638L82.3374 41.0069L81.421 41.0085C80.9168 41.0085 80.5268 40.967 80.554 40.9158V40.9175ZM88.2948 37.5467C88.2948 37.4061 86.3487 33.8517 86.2713 33.8492C86.1796 33.8467 84.2813 37.3366 84.2813 37.5068C84.2813 37.5676 85.1842 37.6179 86.288 37.6179C87.3919 37.6179 88.2948 37.586 88.2948 37.5467ZM106.481 36.6754V32.3393H115.51V33.8476H108.111V35.7332H113.253V37.2414H108.101L108.137 38.3404L108.174 39.4403L111.967 39.4739L115.762 39.5066V41.0118H106.481V36.6754ZM0 27.8679V23.5229L3.91944 23.5637C7.81274 23.6038 7.84296 23.606 8.45961 23.9187C8.80102 24.0912 9.25228 24.4501 9.46219 24.7155C9.80033 25.1415 9.84893 25.3087 9.88568 26.1607C9.94081 27.449 9.63371 28.0598 8.65094 28.6184L7.96425 29.0087L4.79684 29.0502L1.63026 29.0909V32.2139H0V27.8679ZM7.65081 27.3436C8.43164 26.9528 8.45471 25.8393 7.69308 25.339C7.3868 25.1376 7.03416 25.1129 4.52098 25.1129H1.69335L1.62148 27.5634H4.41644C6.82609 27.5634 7.27184 27.5331 7.65081 27.3436ZM13.4071 31.8676C13.1152 31.1011 10.661 23.754 10.661 23.6461C10.661 23.5829 11.063 23.5469 11.5551 23.5678L12.4501 23.6044L13.4678 27.1446C14.0277 29.0917 14.5143 30.6575 14.5486 30.6248C14.5829 30.592 15.0631 28.999 15.6151 27.0846L16.6176 23.6044H18.6236L19.6286 27.0823C20.1806 28.995 20.6622 30.5904 20.699 30.6264C20.7349 30.6632 21.117 29.4658 21.5462 27.9655C21.976 26.4652 22.4426 24.8563 22.5831 24.3901L22.8383 23.5414H23.71C24.3258 23.5414 24.5811 23.5876 24.5786 23.6987C24.577 23.7851 23.9413 25.7218 23.1652 28.0031L21.7551 32.1506L20.7294 32.1875L19.7044 32.2235L19.4538 31.3706C19.3168 30.9014 18.8574 29.3011 18.4329 27.8145C18.0094 26.3285 17.6474 25.0975 17.629 25.0785C17.6106 25.0601 17.2126 26.3893 16.7453 28.0318C16.277 29.6751 15.8152 31.2882 15.7186 31.6168L15.5424 32.2139H14.5406C13.5636 32.2139 13.5356 32.2042 13.4071 31.8685V31.8676ZM26.4635 27.8679V23.5229L30.3829 23.5637C34.276 23.6038 34.3065 23.606 34.9229 23.9187C35.2643 24.0912 35.7158 24.4501 35.9255 24.7155C36.2638 25.1423 36.3132 25.3101 36.3522 26.1726C36.3882 26.9735 36.3492 27.2397 36.1329 27.6657C35.8912 28.1396 35.1136 28.8175 34.8057 28.8223C34.7355 28.8223 34.5982 28.8742 34.501 28.9366C34.3606 29.0254 34.5513 29.3682 35.4103 30.5728C36.0078 31.4105 36.4966 32.1226 36.4966 32.1547C36.4966 32.1875 36.0819 32.2139 35.5755 32.2139H34.6542L33.5424 30.6424L32.4304 29.0717H28.0938V32.2139H26.4635V27.8679ZM34.1141 27.3436C34.8951 26.9528 34.9182 25.8393 34.1564 25.339C33.8501 25.1376 33.4977 25.1129 30.9843 25.1129H28.1569L28.085 27.5634H30.8797C33.2894 27.5634 33.7353 27.5331 34.1141 27.3436Z" fill="currentColor" /> </svg></a>
+  <nav class="links" id="links" aria-label="Menu"></nav>
+  <button class="lang" id="lang" type="button" aria-label="Zmień język">EN</button>
+  <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menu"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 6h16M2 14h16" stroke="currentColor" stroke-width="1.6"/></svg></button>
+</header>
+<div class="menu" id="menu"></div>
+<aside class="side" id="side" aria-label="Social media"></aside>
+
+<!-- ================= HOME ================= -->
+<main>
+<div class="view" data-view="home">
+<style>
+.stagewrap{position:relative;height:420vh}
+.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:radial-gradient(120% 80% at 70% 110%,#0b2140 0%,rgba(11,33,64,0) 60%),var(--bg);--bw:min(23vw,40vh)}
+.bigword{position:absolute;left:0;right:0;bottom:-.1em;z-index:0;margin:0;text-align:center;font:900 var(--bw)/.8 var(--disp);font-stretch:62%;color:var(--ink);opacity:.95;pointer-events:none;white-space:nowrap}
+#gl{position:absolute;inset:0;width:100%;height:100%;z-index:1;display:block;touch-action:pan-y;cursor:grab}
+#gl:active{cursor:grabbing}
+.hud{position:absolute;inset:0;z-index:2;pointer-events:none}
+.corner{position:absolute;width:18px;height:18px;border-color:rgba(227,230,214,.35);border-style:solid}
+.c1{top:80px;left:max(3vw,16px);border-width:1px 0 0 1px}.c2{top:80px;right:max(3vw,16px);border-width:1px 1px 0 0}.c3{bottom:20px;left:max(3vw,16px);border-width:0 0 1px 1px}.c4{bottom:20px;right:max(3vw,16px);border-width:0 1px 1px 0}
+.meta{position:absolute;top:92px;font-family:var(--mono);font-size:11px;line-height:1.7;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+.meta.l{left:calc(max(3vw,16px) + 28px)}.meta.r{right:calc(max(3vw,16px) + 28px);text-align:right}
+.meta b{color:var(--ink);font-weight:500}
+.hero{position:absolute;z-index:3;left:max(3vw,16px);bottom:calc(var(--bw)*.74 + 150px);width:min(640px,54vw)}
+.hero h1{font:800 clamp(42px,5.6vw,84px)/.92 var(--disp);font-stretch:62%;text-transform:uppercase;margin:16px 0 18px;text-wrap:balance}
+.hero p{font-size:17px;color:var(--soft);max-width:46ch;margin:0 0 20px}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.cd{display:inline-flex;align-items:center;gap:14px;flex-wrap:wrap;margin:0 0 22px;padding:10px 16px;border:1px solid rgba(61,155,224,.4);border-radius:12px;background:rgba(61,155,224,.07);font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--soft)}
+.cd b{font:600 22px/1 var(--mono);color:var(--ink);letter-spacing:.04em;font-variant-numeric:tabular-nums}
+.cd a{color:var(--blue)}
+.load{position:absolute;z-index:3;left:50%;top:50%;transform:translate(-50%,-50%);text-align:center;font-family:var(--mono);font-size:11px;letter-spacing:.08em;color:var(--mute);transition:opacity .5s;text-transform:uppercase}
+.load i{display:block;width:180px;height:1px;background:var(--line);margin:10px auto 0;position:relative;overflow:hidden}
+.load i::after{content:"";position:absolute;inset:0;width:var(--p,0%);background:var(--blue)}
+.readout{position:absolute;z-index:3;left:max(3vw,16px);right:max(3vw,16px);bottom:calc(var(--bw)*.74 + 34px);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line);pointer-events:none}
+.readout div{padding:14px 16px 0;border-left:1px solid var(--line)}
+.readout div:first-child{border-left:0;padding-left:0}
+.readout b{display:block;font:600 clamp(22px,2.6vw,36px)/1 var(--disp);font-stretch:75%;white-space:nowrap}
+.readout span{font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+.callouts{position:absolute;inset:0;z-index:3;pointer-events:none}
+.co{position:absolute;left:0;top:0;width:min(330px,40vw);opacity:0}
+.co .ln{position:absolute;top:13px;height:1px;background:var(--blue)}
+.co .dot{position:absolute;top:9px;width:9px;height:9px;border-radius:50%;border:1px solid var(--blue);background:var(--bg)}
+.co .k{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--blue)}
+.co h3{margin:4px 0 6px;font:700 clamp(26px,3vw,40px)/1 var(--disp);font-stretch:70%;text-transform:uppercase}
+.co p{margin:0;font-size:15px;color:var(--soft)}
+.chap{position:absolute;z-index:3;right:max(3vw,16px);top:50%;transform:translateY(-50%);display:grid;gap:2px;text-align:right;transition:opacity .3s}
+.chap button{display:flex;align-items:center;justify-content:flex-end;gap:10px;min-height:30px;padding:0;border:0;background:none;cursor:pointer;font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);transition:color .3s}
+.chap button::after{content:"";width:14px;height:1px;background:currentColor;transition:width .35s,background .35s}
+.chap button:hover{color:var(--ink)}
+.chap button.on{color:var(--ink)}.chap button.on::after{width:40px;background:var(--blue)}
+.insp{position:absolute;z-index:3;left:max(5vw,24px);top:50%;transform:translateY(-50%);width:min(560px,40vw);opacity:0;pointer-events:none}
+.insp.live{pointer-events:auto}
+.insp .sw{transition:opacity .32s ease,transform .32s ease}
+.insp.swap .sw{opacity:0;transform:translateY(12px)}
+.insp .kick{display:flex;align-items:center;gap:14px;font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--blue)}
+.insp .kick b{color:var(--mute);font-weight:400}
+.insp h2{font:800 clamp(56px,6.6vw,116px)/.86 var(--disp);font-stretch:62%;text-transform:uppercase;margin:12px 0 18px}
+.insp p{font-size:18px;color:var(--soft);max-width:40ch;margin:0 0 26px}
+.insp dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line);margin:0}
+.insp dl div{padding:14px 14px 0 0;border-right:1px solid var(--line)}.insp dl div:last-child{border-right:0}
+.insp dl div+div{padding-left:14px}
+.insp dt{font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+.insp dd{margin:6px 0 0;font:600 clamp(20px,1.9vw,30px)/1.05 var(--disp);font-stretch:75%}
+.bp{display:block;width:100%;height:110px;margin-top:34px;overflow:visible}
+.bp text{font-family:var(--mono);font-size:10px;letter-spacing:.06em;fill:var(--mute);text-transform:uppercase}
+.bp .sg{cursor:pointer}
+.bp .sg path{fill:rgba(227,230,214,.04);stroke:rgba(227,230,214,.4);stroke-width:1;transition:fill .3s,stroke .3s}
+.bp .sg:hover path{fill:rgba(61,155,224,.15)}
+.bp .sg.on path{fill:rgba(61,155,224,.35);stroke:var(--blue)}
+.bp .sg.on text{fill:var(--ink)}
+.lead{position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-events:none;overflow:visible}
+@media(max-width:760px){.insp,.lead{display:none}}
+.steps{position:absolute;z-index:3;right:10px;top:50%;transform:translateY(-50%);display:none;flex-direction:column;gap:8px}
+.steps i{width:5px;height:5px;border-radius:50%;background:rgba(227,230,214,.3);transition:background .3s,transform .3s}
+.steps i.on{background:var(--blue);transform:scale(1.6)}
+.pad{position:absolute;z-index:4;left:max(5vw,16px);top:50%;transform:translateY(-50%);display:flex;flex-direction:column;align-items:flex-start;gap:14px;max-width:340px;opacity:0;pointer-events:none;transition:opacity .4s}
+.pad.on{opacity:1;pointer-events:auto}
+.pad .row{display:flex;gap:10px;flex-wrap:wrap}
+.fire{min-height:56px;padding:0 30px;font:700 18px/1 var(--disp);font-stretch:80%;letter-spacing:.08em;text-transform:uppercase;background:var(--fire);color:#160600;border:0;border-radius:999px;cursor:pointer;animation:pulse 2.2s infinite}
+.fire:disabled{opacity:.4;animation:none;cursor:default}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(255,106,42,.5)}70%{box-shadow:0 0 0 18px rgba(255,106,42,0)}100%{box-shadow:0 0 0 0 rgba(255,106,42,0)}}
+.tm{position:absolute;z-index:4;right:max(3vw,16px);top:170px;display:grid;grid-template-columns:auto auto;gap:6px 22px;font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);opacity:0;transition:opacity .4s;pointer-events:none}
+.tm.on{opacity:1}
+.tm b{color:var(--ink);font-weight:500;text-align:right;font-variant-numeric:tabular-nums;min-width:9ch}
+.tm .phase{grid-column:1/-1;margin-top:8px;color:var(--fire)}
+.stage.launch .chap{opacity:0}
+.tm small{grid-column:1/-1;font-size:10px;max-width:30ch;text-transform:none;letter-spacing:0;line-height:1.4}
+.hint{position:absolute;z-index:3;left:50%;bottom:14px;transform:translateX(-50%);font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);white-space:nowrap}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+.hero>*{animation:rise 1s cubic-bezier(.2,.7,.2,1) both}.hero>*:nth-child(2){animation-delay:.1s}.hero>*:nth-child(3){animation-delay:.2s}.hero>*:nth-child(4){animation-delay:.3s}.hero>*:nth-child(5){animation-delay:.4s}
+@media(max-width:760px){
+  .hero{width:auto;right:16px;top:80px;bottom:auto}
+  .hero h1{margin:10px 0 12px}
+  .hero p{font-size:15px;max-width:min(30ch,62vw);margin-bottom:14px}
+  .cd{margin-bottom:14px;padding:8px 12px;gap:8px}.cd b{font-size:17px}
+  .meta,.chap,.corner,.hint{display:none}
+  .steps{display:flex}
+  .readout{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:12px}
+  .readout div:nth-child(3){border-left:0;padding-left:0}
+  .co{width:min(250px,62vw)}.co h3{font-size:24px}.co p{font-size:13px}
+  .tm{top:84px;right:auto;left:16px}
+  .pad{left:16px;right:16px;top:auto;bottom:28px;transform:none;align-items:center;max-width:none}
+  .pad .row{justify-content:center}
+  #explore{display:none}
+  .hero .btn{min-height:42px;padding:0 16px;font-size:14px}
+}
+@media(max-width:760px) and (max-height:760px){.hero p{display:none}}
+</style>
+<section class="stagewrap" id="alcyone" aria-label="R8 Alcyone">
+  <div class="stage" id="stage">
+    <p class="bigword" id="bigword" aria-hidden="true">ALCYONE</p>
+    <canvas id="gl"></canvas>
+    <div class="hud" aria-hidden="true">
+      <i class="corner c1"></i><i class="corner c2"></i><i class="corner c3"></i><i class="corner c4"></i>
+      <div class="meta r"><b id="clock">--:--:--</b> Wrocław<br>51.1088° N · 17.0613° E<br><span data-t="c.meta2"></span></div>
+    </div>
+    <div class="load" id="load"><span data-t="c.load"></span> <span id="loadp">0%</span><i id="loadbar"></i></div>
+    <div class="hero" id="hero">
+      <div class="mono" data-t="c.kicker"></div>
+      <h1 data-t="c.h1"></h1>
+      <p data-t="c.lede"></p>
+      <div class="cd-host"></div>
+      <div class="cta"><a class="btn solid" href="#contact" data-t="L.mainPage.landingSection.buttons.projects"></a><a class="btn" href="#sponsors" data-t="L.mainPage.landingSection.buttons.sponsors"></a><button class="btn" type="button" id="explore" data-t="c.explore"></button></div>
+    </div>
+    <div class="readout" id="readout">
+      <div><b>3 600 N</b><span data-t="c.ro1"></span></div>
+      <div><b>4 750 mm</b><span data-t="c.ro2"></span></div>
+      <div><b>52 kg</b><span data-t="c.ro3"></span></div>
+      <div><b>3 000 m</b><span data-t="c.ro4"></span></div>
+    </div>
+    <div class="callouts" id="callouts"></div>
+    <div class="insp" id="insp"><div class="sw"><div class="kick"><span id="inK"></span><b id="inN"></b></div><h2 id="inT"></h2><p id="inP"></p><dl id="inD"></dl></div><svg class="bp" id="bp" role="group" aria-label="R8 Alcyone"></svg></div>
+    <svg class="lead" id="lead" aria-hidden="true"><path fill="none" stroke="#3d9be0" stroke-width="1"/><circle r="5" fill="#04070c" stroke="#3d9be0" stroke-width="1.5"/><circle r="12" fill="none" stroke="rgba(61,155,224,.35)" stroke-width="1"/></svg>
+    <nav class="chap" id="chap" aria-label="Kroki"></nav><div class="steps" id="steps" aria-hidden="true"></div>
+    <div class="tm" id="tm" aria-live="polite">
+      <span>T+</span><b id="tT">0,0 s</b>
+      <span data-t="c.tH"></span><b id="tH">0 m</b>
+      <span data-t="c.tV"></span><b id="tV">0 m/s</b>
+      <span data-t="c.tF"></span><b id="tF">0 N</b>
+      <span class="phase" id="tP"></span>
+      <small data-t="c.simnote"></small>
+    </div>
+    <div class="pad" id="pad">
+      <span class="mono" data-t="c.ready"></span>
+      <button class="fire" id="fire" type="button" data-t="c.fire"></button>
+      <div class="row"><button class="btn" id="xray" type="button" aria-pressed="false" data-t="c.xray"></button><a class="btn" href="#projects" data-t="c.fleet"></a></div>
+    </div>
+    <div class="hint" data-t="c.hint"></div>
+  </div>
+</section>
+
+<style>
+.tick{border-block:1px solid var(--line);overflow:hidden;white-space:nowrap;padding:18px 0}
+.tick div{display:inline-flex;gap:56px;padding-right:56px;animation:mq 38s linear infinite;font:700 clamp(20px,2.4vw,30px)/1 var(--disp);font-stretch:70%;text-transform:uppercase;color:var(--mute)}
+.tick em{font-style:normal;color:var(--ink)}
+@keyframes mq{to{transform:translateX(-100%)}}
+.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:56px;align-items:start}
+.about p{color:var(--soft);margin:0 0 14px;font-size:17px}
+.planets{display:flex;gap:0;margin-top:44px;border-top:1px solid var(--line)}
+.planets div{flex:1;padding:18px 0 0;display:flex;align-items:center;gap:14px;font:800 clamp(24px,3vw,40px)/1 var(--disp);font-stretch:62%;text-transform:uppercase}
+.planets i{width:26px;height:26px;border-radius:50%;flex:none;background:radial-gradient(circle at 30% 30%,#9fd1f5,var(--blue) 55%,var(--deep))}
+.planets div:nth-child(2) i{background:radial-gradient(circle at 30% 30%,#fff,#cfd3c2 55%,#6b705e)}
+.planets div:nth-child(3) i{background:radial-gradient(circle at 30% 30%,#ffd0b5,var(--fire) 55%,#7a2a08)}
+.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line);margin-top:36px}
+.nums div{padding:22px 0;border-bottom:1px solid var(--line)}
+.nums b{display:block;font:800 clamp(56px,7vw,96px)/.9 var(--disp);font-stretch:62%;font-variant-numeric:tabular-nums}
+.nums span{font-family:var(--mono);font-size:11px;letter-spacing:.06em;color:var(--mute)}
+@media(max-width:860px){.about{grid-template-columns:minmax(0,1fr);gap:24px}}
+</style>
+<div class="tick" aria-hidden="true">
+  <div><span><em>Spaceport America Cup</em> · <span data-t="c.nm"></span></span><span><em>European Rocketry Challenge</em> · <span data-t="c.pt"></span></span><span><em>FAR-OUT</em> · Mojave</span><span><em>Czech Rocket Challenge</em> · <span data-t="c.cz"></span></span></div><div><span><em>Spaceport America Cup</em> · <span data-t="c.nm"></span></span><span><em>European Rocketry Challenge</em> · <span data-t="c.pt"></span></span><span><em>FAR-OUT</em> · Mojave</span><span><em>Czech Rocket Challenge</em> · <span data-t="c.cz"></span></span></div>
+</div>
+<section class="band" id="about-home">
+  <div class="wrap about">
+    <div class="rv"><div class="mono">PoliWRocket</div><h2 class="h2" style="margin-top:14px" data-t="L.mainPage.aboutUs.header"></h2>
+      <div class="planets"><div><i></i><span data-t="L.mainPage.aboutUs.planet1"></span></div><div><i></i><span data-t="L.mainPage.aboutUs.planet2"></span></div><div><i></i><span data-t="L.mainPage.aboutUs.planet3"></span></div></div>
+    </div>
+    <div class="rv"><div data-paras="L.mainPage.aboutUs.text"></div>
+      <div class="nums"><div><b data-n="115">115</b><span data-t="L.mainPage.landingSection.numbers.members"></span></div><div><b data-n="2017">2017</b><span data-t="L.mainPage.landingSection.numbers.year"></span></div><div><b data-n="18">18</b><span data-t="L.mainPage.landingSection.numbers.starts"></span></div></div>
+      <div class="cta" style="margin-top:28px"><a class="btn" href="#about-us" data-t="c.more"></a></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" style="background:var(--bg2)">
+  <div class="wrap">
+    <div class="fhead rv"><div><div class="mono">PoliWRocket · 2017–2026</div><h2 class="h2" style="margin-top:14px" data-t="L.mainPage.ourProjects.title"></h2></div><p data-t="c.fleetLede"></p></div>
+    <div class="fleet" data-fleet></div>
+  </div>
+</section>
+
+<style>
+.lot{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:48px;align-items:start}
+.lot ol{list-style:none;margin:28px 0 0;padding:0;display:grid;gap:18px}
+.lot li{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:12px;font-size:15px;color:var(--soft)}
+.lot li b{font-family:var(--mono);font-size:12px;font-weight:500;color:var(--blue);padding-top:2px;white-space:nowrap}
+.lot li strong{color:var(--ink);font-weight:600}
+.fig{position:relative;min-height:420px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.fig text{font-family:var(--mono);font-size:11px;fill:var(--mute);letter-spacing:.04em;paint-order:stroke;stroke:var(--bg);stroke-width:4px}
+.fig .ann{fill:var(--ink);font-size:12px}
+.fig .vt{fill:rgba(227,230,214,.45)}
+.lg{display:flex;flex-wrap:wrap;gap:8px 22px;margin-bottom:10px;font:11px var(--mono);letter-spacing:.05em;text-transform:uppercase;color:var(--mute)}
+.lg span{display:flex;align-items:center;gap:8px}.lg b{font-weight:400}
+.lg i{width:22px;height:0;border-top:2.4px solid var(--blue)}.lg .l2{border-top:1.5px dashed rgba(227,230,214,.55)}.lg .l3{border-top:3.4px solid var(--fire)}
+.ptip{position:absolute;left:0;top:0;display:none;grid-template-columns:auto auto;gap:3px 14px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:rgba(4,7,12,.92);backdrop-filter:blur(6px);font:12px var(--mono);color:var(--mute);pointer-events:none;white-space:nowrap;z-index:2}
+.ptip b{grid-column:1/-1;color:var(--ink);font-weight:500}.ptip i{font-style:normal;color:var(--ink);text-align:right}.ptip em{grid-column:1/-1;font-style:normal;color:var(--blue);margin-top:3px}
+.note{font-size:13px;color:var(--mute);margin-top:14px}
+@media(max-width:860px){.lot{grid-template-columns:minmax(0,1fr)}.fig{min-height:340px}}
+</style>
+<section class="band">
+  <div class="wrap lot">
+    <div class="rv">
+      <div class="mono" data-t="c.lotK"></div>
+      <h2 class="h2 sm" style="margin-top:14px" data-t="c.lotH"></h2>
+      <ol data-th="c.lotL"></ol>
+    </div>
+    <div class="rv"><div class="lg"><span><i class="l1"></i><b data-t="c.tH"></b></span><span><i class="l2"></i><b data-t="c.lgV"></b></span><span><i class="l3"></i><b data-t="c.b1"></b></span></div><div class="fig" id="prof"><svg role="img" aria-label="Profil lotu R8"></svg><div class="ptip" id="ptip"></div></div><p class="note" data-t="c.lotN"></p></div>
+  </div>
+</section>
+
+<section class="band" style="background:var(--bg2)">
+  <div class="wrap">
+    <div class="rv" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:24px"><h2 class="h2" data-t="L.mainPage.ourSponsors.header"></h2><a class="btn" href="#sponsors" data-t="c.allSp"></a></div>
+    <div class="logos rv" data-logos="16" style="margin-top:40px"></div>
+  </div>
+</section>
+</div>
+
+<!-- ================= SUBPAGE SHARED ================= -->
+<style>
+.sub-hero{padding:132px max(5vw,16px) 56px;border-bottom:1px solid var(--line);background:radial-gradient(90% 120% at 85% 0%,#0b2140 0%,rgba(11,33,64,0) 60%)}
+.sub-hero .h1{font:900 clamp(64px,12vw,200px)/.82 var(--disp);font-stretch:62%;text-transform:uppercase;margin:16px 0 0;letter-spacing:-.01em}
+.sub-hero p{max-width:60ch;color:var(--soft);font-size:17px;margin:22px 0 0}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:center;padding-block:56px;border-bottom:1px solid var(--line)}
+.split.rev>:first-child{order:2}
+.split h2{font:800 clamp(36px,4.4vw,64px)/.95 var(--disp);font-stretch:62%;text-transform:uppercase;margin:10px 0 18px}
+.split p{color:var(--soft);margin:0 0 12px}
+.ph{border-radius:16px;overflow:hidden;background:#0a121d;aspect-ratio:4/3}
+.ph img{width:100%;height:100%;object-fit:cover}
+.spec{margin-top:20px;padding:18px 20px;border:1px solid var(--line);border-radius:14px;display:grid;grid-template-columns:minmax(0,1fr) 140px;gap:18px;align-items:center}
+.spec pre{margin:0;font:13px/1.7 var(--mono);color:var(--soft);white-space:pre-wrap}
+.spec img{border-radius:10px;background:#0a121d}
+@media(max-width:860px){.split{grid-template-columns:minmax(0,1fr);gap:24px}.split.rev>:first-child{order:0}.spec{grid-template-columns:minmax(0,1fr)}.spec img{max-width:200px}}
+.logos{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px}
+.logos a{position:relative;display:flex;align-items:center;justify-content:center;min-height:124px;padding:22px;border:1px solid var(--line);border-radius:16px;background:linear-gradient(180deg,#0b121c,#070c13);text-decoration:none;overflow:hidden;transition:border-color .3s,background .3s,transform .3s}
+.logos a::after{content:attr(data-name);position:absolute;left:14px;right:14px;bottom:10px;font:11px/1.2 var(--mono);letter-spacing:.04em;color:var(--mute);text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:0;transform:translateY(6px);transition:opacity .3s,transform .3s}
+.logos a:hover{border-color:rgba(61,155,224,.6);transform:translateY(-3px)}
+.logos a:hover{background:linear-gradient(180deg,#0f1d2e,#08111c)}
+.logos a:hover::after{opacity:1;transform:none}
+.logos .lg{position:relative;display:grid;place-items:center;transition:transform .3s}
+.logos .lg img{grid-area:1/1;height:auto;max-height:70px;transition:opacity .35s}
+.logos .mono{opacity:.82}.logos .col{opacity:0}
+.logos a:hover .lg{transform:translateY(-6px)}
+.logos a:hover .mono{opacity:0}.logos a:hover .col{opacity:1}
+@media(max-width:600px){.logos{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.logos a{min-height:92px;padding:14px}.logos .lg img{max-width:100%;max-height:52px}.logos a::after{display:none}}
+</style>
+
+<!-- ================= FLEET (shared component) ================= -->
+<style>
+.fhead{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:40px;align-items:end;margin-bottom:40px}
+.fhead p{color:var(--soft);max-width:52ch;margin:0}
+.lineup{position:relative;border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:thin;--ph:330px;--lab:58px}
+.ln{position:relative;display:flex;align-items:stretch;min-width:760px;height:calc(var(--ph) + var(--lab) + 30px);padding-left:40px}
+.gl{position:absolute;left:0;right:0;height:1px;background:var(--line);bottom:calc(var(--lab) + var(--m) * var(--ph) / 4.75)}
+.gl span{position:absolute;left:0;bottom:6px;font:11px var(--mono);color:var(--mute)}
+.gl.g0{background:rgba(227,230,214,.28)}
+.rk{position:relative;flex:1 1 0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:0;padding:0 0 0;border:0;background:none;color:var(--mute);cursor:pointer;font:inherit}
+.rk:focus{outline:none}
+.rk:focus-visible .lbl b{outline:2px solid var(--blue);outline-offset:3px;border-radius:3px}
+.rk .sh{display:block;height:calc(var(--L) * var(--ph) / 4.75);filter:drop-shadow(1px 0 0 #3a4652) drop-shadow(-1px 0 0 #3a4652) drop-shadow(0 1px 0 #3a4652) drop-shadow(0 -1px 0 #3a4652);transition:transform .35s,filter .35s;transform-origin:50% 100%}
+.rk .sil{display:block;width:100%;height:100%;background:#1a222c;-webkit-mask-size:100% 100%;mask-size:100% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;transition:background .3s}
+.rk:hover .sil{background:#2a3a4e}
+.rk.on .sil{background:var(--blue)}
+.rk.on .sh{filter:drop-shadow(0 0 14px rgba(61,155,224,.5));transform:translateY(-4px)}
+.rk::after{content:"";position:absolute;left:50%;bottom:calc(var(--lab) - 6px);width:72px;height:12px;transform:translateX(-50%);border-radius:50%;background:radial-gradient(closest-side,rgba(61,155,224,.55),rgba(61,155,224,0));opacity:0;transition:opacity .35s}
+.rk.on::after{opacity:1}
+.rk .lbl{height:var(--lab);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-family:var(--mono);font-size:11px}
+.rk .lbl b{font-weight:500;color:var(--mute);transition:color .3s}
+.rk .lbl small{font-size:10px}
+.rk:hover .lbl b,.rk.on .lbl b{color:var(--ink)}
+.rk.on .lbl b{color:var(--blue)}
+@media(max-width:700px){.lineup{--ph:230px}.ln{min-width:640px;padding-left:32px}}
+.fdet{display:grid;grid-template-columns:120px minmax(0,1fr) minmax(0,1.2fr);gap:40px;margin-top:40px;align-items:start}
+.fdet .img{height:340px;display:flex;justify-content:center;align-items:flex-end}
+.fdet .img img{height:100%;width:auto;object-fit:contain}
+.fdet h3{margin:6px 0 0;font:800 clamp(40px,5vw,68px)/.95 var(--disp);font-stretch:62%;text-transform:uppercase}
+.fdet .yr{font-family:var(--mono);font-size:12px;color:var(--blue);letter-spacing:.08em;text-transform:uppercase}
+.fdet p{color:var(--soft);margin:18px 0 0}
+.specs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid var(--line)}
+.specs div{padding:16px 16px 18px 0;border-bottom:1px solid var(--line)}
+.specs b{display:block;font:600 clamp(24px,2.4vw,34px)/1.05 var(--disp);font-stretch:75%;white-space:nowrap}
+.specs span{font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+@media(max-width:960px){.fhead{grid-template-columns:minmax(0,1fr);gap:16px}.fdet{grid-template-columns:90px minmax(0,1fr);gap:24px}.fdet>:last-child{grid-column:1/-1}.fdet .img{height:260px}}
+</style>
+
+<!-- ================= ABOUT ================= -->
+<div class="view" data-view="about-us">
+  <header class="sub-hero"><div class="wrap"><div class="mono">PWr in Space · 2017</div><h1 class="h1" data-t="L.aboutUsPage.header"></h1></div></header>
+  <section style="padding-inline:max(5vw,16px)"><div class="wrap" id="aboutParas"></div></section>
+  <section class="band" style="padding-top:56px"><div class="wrap"><div class="nums"><div><b data-n="115">115</b><span data-t="L.aboutUsPage.numbers.firstNumber"></span></div><div><b data-n="2017">2017</b><span data-t="L.aboutUsPage.numbers.secondNumber"></span></div><div><b data-n="18">18</b><span data-t="L.aboutUsPage.numbers.thirdNumber"></span></div></div></div></section>
+  <style>
+  .tl{display:grid;margin-top:40px;border-top:1px solid var(--line)}
+  .tl article{display:grid;grid-template-columns:minmax(0,160px) minmax(0,1fr) minmax(0,1.4fr);gap:24px;padding:24px 0;border-bottom:1px solid var(--line);align-items:baseline}
+  .tl .y{font:800 clamp(40px,5vw,60px)/.9 var(--disp);font-stretch:62%}
+  .tl h3{margin:0;font:700 22px/1.15 var(--disp);font-stretch:80%;text-transform:uppercase}
+  .tl h3 small{display:block;margin-top:6px;font-family:var(--mono);font-size:11px;font-weight:400;letter-spacing:.06em;color:var(--mute)}
+  .tl p{margin:0;color:var(--soft)}.tl .p{color:var(--blue);font-weight:600}
+  @media(max-width:760px){.tl article{grid-template-columns:minmax(0,1fr);gap:8px}}
+  </style>
+  <section class="band" style="background:var(--bg2)"><div class="wrap"><div class="mono" data-t="L.navbar.awards"></div><h2 class="h2" style="margin-top:14px" data-t="c.tlH"></h2><div class="tl" id="tl"></div></div></section>
+</div>
+
+<!-- ================= TEAM ================= -->
+<div class="view" data-view="team">
+  <style>
+  .chips{position:sticky;top:64px;z-index:20;display:flex;gap:8px;overflow-x:auto;padding:14px max(5vw,16px);background:rgba(4,7,12,.9);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line);scrollbar-width:none}
+  .chips button{flex:none;min-height:38px;padding:0 14px;border:1px solid var(--line);border-radius:999px;background:none;color:var(--soft);font:14px "Geist",sans-serif;cursor:pointer;white-space:nowrap}
+  .chips button:hover,.chips button.on{border-color:var(--blue);color:var(--ink)}
+  .dep{padding-block:48px;border-bottom:1px solid var(--line);scroll-margin-top:130px}
+  .dep h2{font:800 clamp(32px,4vw,56px)/1 var(--disp);font-stretch:62%;text-transform:uppercase;margin:0 0 24px;display:flex;align-items:baseline;gap:14px}
+  .dep h2 small{font:500 12px var(--mono);color:var(--mute)}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:18px}
+  .mem{display:grid;gap:8px;align-content:start}
+  .mem .pic{aspect-ratio:1;border-radius:14px;overflow:hidden;background:linear-gradient(160deg,#0f1b2b,#0a0f17);display:flex;align-items:center;justify-content:center;font:800 34px var(--disp);font-stretch:70%;color:#3c5675;border:1px solid var(--line)}
+  .mem .pic img{width:100%;height:100%;object-fit:cover;filter:grayscale(.35);transition:filter .3s,transform .4s}
+  .mem:hover .pic img{filter:none;transform:scale(1.04)}
+  .mem b{font-weight:600;font-size:15px;line-height:1.25}
+  .mem span{font-size:13px;color:var(--mute);line-height:1.35}
+  @media(max-width:480px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}}
+  </style>
+  <header class="sub-hero"><div class="wrap"><div class="mono">115</div><h1 class="h1" data-t="L.TeamPage.header"></h1></div></header>
+  <div class="chips" id="chips" role="navigation" aria-label="Działy"></div>
+  <section style="padding-inline:max(5vw,16px)"><div class="wrap" id="teamList"></div></section>
+  <section style="padding-inline:max(5vw,16px);background:var(--bg2)"><div class="wrap"><h2 class="h2" style="padding-top:72px" data-t="L.ProjectsSection.header"></h2><div id="teamProj"></div></div></section>
+</div>
+
+<!-- ================= PROJECTS ================= -->
+<div class="view" data-view="projects">
+  <header class="sub-hero"><div class="wrap"><div class="mono">PoliWRocket · PoliFloater</div><h1 class="h1" data-t="L.projects.header"></h1></div></header>
+  <section class="band" style="padding-top:64px"><div class="wrap"><div class="fleet" data-fleet></div></div></section>
+  <section style="padding-inline:max(5vw,16px);background:var(--bg2)"><div class="wrap" id="projParas"></div></section>
+  <section class="band" style="padding-top:56px;background:var(--bg2)"><div class="wrap"><div class="nums"><div><b id="yrs">9</b><span data-t="L.projects.numbers.firstNumber"></span></div><div><b data-n="9">9</b><span data-t="L.projects.numbers.secondNumber"></span></div><div><b data-n="5">5</b><span data-t="L.projects.numbers.thirdNumber"></span></div></div></div></section>
+</div>
+
+<!-- ================= JOIN ================= -->
+<div class="view" data-view="join-us">
+  <style>
+  .jbig{font:900 clamp(56px,9vw,150px)/.86 var(--disp);font-stretch:62%;text-transform:uppercase;margin:0}
+  .jbig span{color:var(--blue)}
+  .rec{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:start;margin-top:48px}
+  .rec p{color:var(--soft);font-size:17px;margin:0 0 20px;max-width:52ch}
+  .state{padding:28px;border:1px solid var(--line);border-radius:18px;background:#070d16}
+  .state .mono{margin-bottom:10px}
+  .state .clock{font:600 clamp(36px,5vw,64px)/1 var(--mono);font-variant-numeric:tabular-nums;letter-spacing:.02em}
+  .state .msg{font:800 clamp(28px,3.4vw,44px)/1 var(--disp);font-stretch:62%;text-transform:uppercase}
+  .deps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-top:56px}
+  .deps div{background:var(--bg);padding:20px 22px 22px}
+  .deps h3{margin:0 0 6px;font:700 20px/1.1 var(--disp);font-stretch:80%;text-transform:uppercase}
+  .deps p{margin:0;font-size:14px;color:var(--mute)}
+  @media(max-width:760px){.rec{grid-template-columns:minmax(0,1fr)}}
+  @media(max-width:520px){.deps{grid-template-columns:minmax(0,1fr)}}
+  </style>
+  <header class="sub-hero"><div class="wrap"><div class="mono" data-t="c.recK"></div><h1 class="h1" data-t="L.joinUsPage.header"></h1></div></header>
+  <section class="band"><div class="wrap">
+    <h2 class="jbig" data-th="c.joinBig"></h2>
+    <div class="rec"><div><p data-t="c.joinP"></p><div class="cta"><a class="btn" href="https://www.instagram.com/pwrinspace/">Instagram</a><a class="btn" href="https://www.facebook.com/pwrinspace">Facebook</a></div></div><div class="state" id="recState"></div></div>
+    <div class="deps" id="deps"></div>
+  </div></section>
+</div>
+
+<!-- ================= SPONSORS ================= -->
+<div class="view" data-view="sponsors">
+  <style>
+  .offer{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:48px;border-top:2px solid #05080d}
+  .offer div{padding:20px 22px 0 0}
+  .offer h3{margin:0 0 8px;font:800 24px/1.05 var(--disp);font-stretch:70%;text-transform:uppercase}
+  .offer p{margin:0;font-size:15px;color:#2a3138}
+  @media(max-width:860px){.offer{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:24px}}
+  @media(max-width:480px){.offer{grid-template-columns:minmax(0,1fr)}}
+  </style>
+  <header class="sub-hero"><div class="wrap"><div class="mono" data-t="c.spK"></div><h1 class="h1" data-t="L.sponsorsPage.header"></h1></div></header>
+  <section class="band"><div class="wrap"><div class="logos" data-logos="all"></div></div></section>
+  <section class="band" style="background:var(--ink);color:#05080d"><div class="wrap">
+    <div class="mono" style="color:#4d5560" data-t="c.spK2"></div>
+    <h2 class="h2" style="margin-top:14px" data-th="c.spH"></h2>
+    <p style="font-size:17px;max-width:56ch;color:#2a3138;margin:22px 0 0" data-t="c.spP"></p>
+    <div class="cta" style="margin-top:24px"><a class="btn solid" style="background:#05080d;color:var(--ink);border-color:#05080d" href="mailto:pwrinspace@pwr.edu.pl" data-t="c.spCta"></a><span class="btn" style="border-color:#05080d;color:#05080d;cursor:text;user-select:all">pwrinspace@pwr.edu.pl</span></div>
+    <div class="offer" id="offer"></div>
+  </div></section>
+</div>
+
+<!-- ================= CONTACT ================= -->
+<div class="view" data-view="contact">
+  <style>
+  .ct{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr) minmax(0,1fr);gap:32px;align-items:start}
+  .person{display:grid;gap:14px}
+  .person .pic{aspect-ratio:4/5;border-radius:16px;overflow:hidden;background:#0a121d}
+  .person .pic img{width:100%;height:100%;object-fit:cover}
+  .person .mono{color:var(--blue)}
+  .person h3{margin:0;font:800 32px/1 var(--disp);font-stretch:62%;text-transform:uppercase}
+  .person a{display:block;text-decoration:none;color:var(--soft);font-size:15px}.person a:hover{color:var(--ink)}
+  .mid h2{font:800 clamp(44px,6vw,84px)/.9 var(--disp);font-stretch:62%;text-transform:uppercase;margin:0 0 14px}
+  .mid p{color:var(--soft);margin:0 0 24px}
+  .clink{display:flex;align-items:center;gap:14px;min-height:56px;padding:0 18px;margin-bottom:10px;border:1px solid var(--line);border-radius:14px;text-decoration:none;transition:border-color .2s,background .2s}
+  .clink:hover{border-color:var(--blue);background:rgba(61,155,224,.06)}
+  .clink svg{width:20px;height:20px;flex:none;color:var(--blue)}
+  .locs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:40px}
+  .loc{border:1px solid var(--line);border-radius:18px;overflow:hidden;background:#070d16}
+  .map{position:relative;height:220px;background:#08111d;overflow:hidden}
+  .map svg{position:absolute;inset:0;width:100%;height:100%}
+  .loc .in{padding:22px}
+  .loc h3{margin:0 0 10px;font:800 28px/1 var(--disp);font-stretch:62%;text-transform:uppercase}
+  .loc p{margin:0 0 16px;color:var(--soft)}
+  @media(max-width:960px){.ct{grid-template-columns:repeat(2,minmax(0,1fr))}.mid{grid-column:1/-1;order:-1}}
+  @media(max-width:600px){.ct,.locs{grid-template-columns:minmax(0,1fr)}}
+  </style>
+  <header class="sub-hero"><div class="wrap"><div class="mono">pwrinspace@pwr.edu.pl</div><h1 class="h1" data-t="L.contactPage.header"></h1></div></header>
+  <section class="band"><div class="wrap">
+    <div class="ct" id="ct"></div>
+    <h2 class="h2 sm" style="margin-top:80px" data-t="L.contactPage.findUs"></h2>
+    <div class="locs" id="locs"></div>
+  </div></section>
+</div>
+
+<!-- ================= NEWSLETTER ASSETS ================= -->
+<div class="view" data-view="newsletter-assets">
+  <style>
+  .na{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:22px}
+  .na article{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#070d16;display:flex;flex-direction:column}
+  .na .im{aspect-ratio:16/10;background:repeating-conic-gradient(#8a9099 0 25%,#7b818b 0 50%) 0 0/20px 20px;display:flex;align-items:center;justify-content:center}
+  .na .im img{max-height:100%;max-width:100%;object-fit:contain}
+  .na .in{padding:16px;display:grid;gap:10px}
+  .na label{font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);display:grid;gap:6px}
+  .na input{font:14px var(--mono);color:var(--ink);background:#04070c;border:1px solid var(--line);border-radius:10px;padding:10px 12px;width:100%}
+  .na .row{display:flex;flex-wrap:wrap;gap:8px}
+  .na .btn{min-height:40px;font-size:14px;padding:0 14px}
+  </style>
+  <header class="sub-hero"><div class="wrap"><div class="mono">noindex</div><h1 class="h1" data-t="L.newsletterAssetsPage.header"></h1></div></header>
+  <section class="band"><div class="wrap na" id="na"></div></section>
+</div>
+</main>
+
+<!-- ================= FOOTER ================= -->
+<style>
+.foot{border-top:1px solid var(--line);padding:64px max(5vw,16px) 36px;background:#020408}
+.fg{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);gap:32px}
+.foot h3{margin:0 0 12px;font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.foot p,.foot li{margin:0;font-size:15px;color:var(--soft);line-height:1.8}
+.foot ul{list-style:none;margin:0;padding:0}
+.foot a{text-decoration:none}.foot a:hover{color:var(--blue)}
+.flogo svg{width:min(232px,60vw);height:auto;display:block;color:var(--ink)}
+.fbig{font:900 clamp(40px,5vw,72px)/.9 var(--disp);font-stretch:62%;text-transform:uppercase}
+.fmail{display:inline-block;margin-top:10px;font:700 clamp(22px,2.4vw,32px)/1 var(--disp);font-stretch:75%}
+.fsoc{display:flex;gap:8px;margin-top:20px}
+.fine a{color:var(--ink);text-decoration:underline;text-underline-offset:3px}.fine a:hover{color:var(--blue)}
+.fine{margin-top:48px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font-size:13px;color:var(--mute)}
+@media(max-width:860px){.fg{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.fg{grid-template-columns:minmax(0,1fr)}}
+</style>
+<footer class="foot">
+  <div class="wrap">
+    <div class="fg">
+      <div><div class="flogo" role="img" aria-label="PWr in Space"><svg aria-hidden="true" viewBox="0 0 116 42" fill="none" xmlns="http://www.w3.org/2000/svg" > <path d="M37.752 29.6432V18.3122L38.3613 19.1811C40.3346 21.9977 43.4677 23.5236 46.9013 23.3414C48.5691 23.2526 49.4282 23.0273 50.9006 22.2903C52.2758 21.6021 53.7689 20.2809 54.6367 18.9836L55.1847 18.1651V40.9741H53.8056V32.4279H52.0533L52.0198 35.9631L51.9871 39.4994L49.118 35.9631L46.2489 32.4279H43.6463V40.9741H40.7613V32.4279H39.0057V40.9741H37.752V29.6432ZM45.402 37.4299C45.402 35.4804 45.4497 33.9394 45.5079 34.0049C45.5661 34.0704 46.5074 35.2271 47.5984 36.5756C48.6904 37.923 49.946 39.4642 50.3887 40.0005L51.1934 40.9741H45.402V37.4299ZM41.6555 19.8747C41.2638 19.4823 41.4521 19.153 42.3765 18.6118C45.1961 16.9621 45.9586 16.5912 46.5281 16.5936C47.7604 16.5977 47.8857 16.7823 47.2866 17.7174C46.9166 18.2963 46.8999 18.3049 44.684 19.1291C41.768 20.2138 41.9491 20.169 41.6555 19.8747ZM41.4137 18.5776C41.1952 18.3585 41.2263 18.1539 41.5575 17.6263C42.576 16.0014 43.9103 13.5147 43.8626 13.3309C43.8313 13.2118 43.9071 12.9217 44.03 12.6851L44.2542 12.2558L44.1848 12.7889C43.9765 14.3835 45.2488 15.8367 46.8527 15.8384H47.4716L47.0929 16.0702C46.8846 16.1973 46.5138 16.3395 46.2689 16.3851C46.0233 16.4314 44.9113 16.9773 43.7962 17.5983C42.6819 18.2202 41.7241 18.7286 41.6675 18.7286C41.6107 18.7286 41.4968 18.6607 41.4137 18.5776ZM40.1216 17.9325C40.0093 17.6863 40.1304 17.2803 40.8771 15.3876C41.3659 14.1486 41.8078 13.0735 41.8597 12.9984C41.9107 12.9225 42.2274 12.6522 42.5631 12.3972C43.3033 11.8353 43.4572 11.9113 43.5802 12.9008L43.6678 13.6018L42.576 15.505C41.9752 16.5521 41.3467 17.5928 41.1793 17.8175C40.806 18.3169 40.3203 18.3697 40.1216 17.9325ZM45.7672 15.2941C45.4626 15.1332 45.0446 14.76 44.838 14.466C44.4974 13.9816 44.4615 13.8376 44.4615 12.9448C44.4615 12.1455 44.5109 11.893 44.7224 11.6051C45.0134 11.208 47.1807 10.0682 48.9767 9.36801C50.4126 8.80755 50.8935 8.70769 50.9868 8.9516C51.1471 9.36964 50.3799 11.6972 49.3557 13.9008C48.8724 14.9407 48.7733 15.0686 48.2653 15.3147C47.4957 15.688 46.4962 15.68 45.7672 15.2941ZM54.8496 8.31932C53.6819 6.26819 51.3386 4.54015 48.8515 3.89355C47.4582 3.53137 45.3429 3.53464 43.963 3.90071C42.9723 4.16365 41.5717 4.79511 40.8316 5.31301C40.0793 5.83991 38.7106 7.23932 38.2353 7.96921L37.752 8.71178V0H55.1847V4.39937C55.1847 6.81903 55.171 8.79813 55.1535 8.79731C55.1361 8.7965 54.9997 8.58062 54.8496 8.31768V8.31932Z" fill="currentColor" /> <path d="M60.6095 41.1325C58.9584 40.9966 57.3257 40.4667 56.2792 39.728L55.9323 39.4826L56.3351 38.959C56.5567 38.6705 56.7537 38.4125 56.7737 38.3853C56.7938 38.358 57.2499 38.5363 57.7875 38.7824C59.3668 39.5066 60.1764 39.6785 62.0196 39.684C63.2735 39.6865 63.8008 39.6361 64.3025 39.462C65.8306 38.932 66.212 37.446 64.9836 36.8099C64.5991 36.6108 63.248 36.415 61.455 36.2983C58.5214 36.108 57.096 35.6493 56.5808 34.7307C56.0901 33.8564 56.3278 32.4408 57.08 31.7518C57.5491 31.3225 58.5604 30.8679 59.4147 30.7007C60.6374 30.4617 63.5559 30.6039 64.6535 30.9556C65.6338 31.2697 66.6594 31.7582 66.7926 31.974C66.8422 32.053 66.6657 32.3305 66.3899 32.6071L65.8992 33.0978L65.1494 32.7925C63.7505 32.2235 62.8539 32.0467 61.3296 32.0428C60.537 32.0403 59.65 32.1075 59.3604 32.1922C58.637 32.4031 58.0691 32.9028 58.0691 33.328C58.0691 34.2177 58.8332 34.5269 61.5179 34.7268C64.5761 34.9537 65.9272 35.2695 66.7297 35.9466C67.4315 36.5379 67.6932 37.4268 67.4707 38.4667C67.0439 40.4587 64.4891 41.4513 60.6095 41.1317V41.1325ZM96.9098 40.9486C95.3866 40.5289 94.0816 39.497 93.5264 38.2742C93.1252 37.3885 93.1405 35.7722 93.5583 34.9163C94.4365 33.1171 96.3779 32.0882 98.8927 32.0882C100.258 32.0882 101.089 32.2714 102.139 32.8036C102.711 33.0946 103.972 34.1537 103.972 34.3448C103.972 34.3919 103.658 34.5294 103.273 34.6509L102.575 34.8715L101.916 34.4166C101.047 33.8173 100.24 33.5805 99.0181 33.5695C97.154 33.5511 95.8666 34.1746 95.2645 35.3847C94.2635 37.3988 95.6633 39.3556 98.3377 39.6817C99.6409 39.8407 101.282 39.3867 102.254 38.5987L102.605 38.3141L103.296 38.6762L103.986 39.039L103.523 39.5138C102.95 40.102 101.869 40.6903 100.894 40.9447C99.9903 41.1804 97.7603 41.1829 96.9098 40.9494V40.9486ZM69.9838 36.6754V32.3393H73.8261C76.502 32.3393 77.8246 32.3864 78.1841 32.4936C78.9762 32.7309 79.7068 33.5374 79.8959 34.3814C80.1846 35.6771 79.6949 36.8113 78.5903 37.4037C78.1069 37.6634 77.8676 37.685 74.8748 37.7434L71.6772 37.8066L71.6072 41.0118H69.9838V36.6754ZM77.8946 35.8682C78.489 35.2728 78.3685 34.4166 77.6371 34.0379C77.3419 33.8844 76.7199 33.8476 74.4426 33.8476H71.6143V36.2359H77.5279L77.8946 35.8682ZM80.554 40.9175C80.5819 40.8655 81.6386 38.9144 82.9038 36.5811L85.2032 32.3393L86.2785 32.3418L87.3545 32.344L89.6429 36.5899C90.9023 38.9255 91.9321 40.8751 91.9321 40.923C91.9321 40.9711 91.5419 41.0102 91.0643 41.0102H90.1971L89.2192 39.1878L86.2729 39.1542L83.3265 39.1199L82.8319 40.0638L82.3374 41.0069L81.421 41.0085C80.9168 41.0085 80.5268 40.967 80.554 40.9158V40.9175ZM88.2948 37.5467C88.2948 37.4061 86.3487 33.8517 86.2713 33.8492C86.1796 33.8467 84.2813 37.3366 84.2813 37.5068C84.2813 37.5676 85.1842 37.6179 86.288 37.6179C87.3919 37.6179 88.2948 37.586 88.2948 37.5467ZM106.481 36.6754V32.3393H115.51V33.8476H108.111V35.7332H113.253V37.2414H108.101L108.137 38.3404L108.174 39.4403L111.967 39.4739L115.762 39.5066V41.0118H106.481V36.6754ZM0 27.8679V23.5229L3.91944 23.5637C7.81274 23.6038 7.84296 23.606 8.45961 23.9187C8.80102 24.0912 9.25228 24.4501 9.46219 24.7155C9.80033 25.1415 9.84893 25.3087 9.88568 26.1607C9.94081 27.449 9.63371 28.0598 8.65094 28.6184L7.96425 29.0087L4.79684 29.0502L1.63026 29.0909V32.2139H0V27.8679ZM7.65081 27.3436C8.43164 26.9528 8.45471 25.8393 7.69308 25.339C7.3868 25.1376 7.03416 25.1129 4.52098 25.1129H1.69335L1.62148 27.5634H4.41644C6.82609 27.5634 7.27184 27.5331 7.65081 27.3436ZM13.4071 31.8676C13.1152 31.1011 10.661 23.754 10.661 23.6461C10.661 23.5829 11.063 23.5469 11.5551 23.5678L12.4501 23.6044L13.4678 27.1446C14.0277 29.0917 14.5143 30.6575 14.5486 30.6248C14.5829 30.592 15.0631 28.999 15.6151 27.0846L16.6176 23.6044H18.6236L19.6286 27.0823C20.1806 28.995 20.6622 30.5904 20.699 30.6264C20.7349 30.6632 21.117 29.4658 21.5462 27.9655C21.976 26.4652 22.4426 24.8563 22.5831 24.3901L22.8383 23.5414H23.71C24.3258 23.5414 24.5811 23.5876 24.5786 23.6987C24.577 23.7851 23.9413 25.7218 23.1652 28.0031L21.7551 32.1506L20.7294 32.1875L19.7044 32.2235L19.4538 31.3706C19.3168 30.9014 18.8574 29.3011 18.4329 27.8145C18.0094 26.3285 17.6474 25.0975 17.629 25.0785C17.6106 25.0601 17.2126 26.3893 16.7453 28.0318C16.277 29.6751 15.8152 31.2882 15.7186 31.6168L15.5424 32.2139H14.5406C13.5636 32.2139 13.5356 32.2042 13.4071 31.8685V31.8676ZM26.4635 27.8679V23.5229L30.3829 23.5637C34.276 23.6038 34.3065 23.606 34.9229 23.9187C35.2643 24.0912 35.7158 24.4501 35.9255 24.7155C36.2638 25.1423 36.3132 25.3101 36.3522 26.1726C36.3882 26.9735 36.3492 27.2397 36.1329 27.6657C35.8912 28.1396 35.1136 28.8175 34.8057 28.8223C34.7355 28.8223 34.5982 28.8742 34.501 28.9366C34.3606 29.0254 34.5513 29.3682 35.4103 30.5728C36.0078 31.4105 36.4966 32.1226 36.4966 32.1547C36.4966 32.1875 36.0819 32.2139 35.5755 32.2139H34.6542L33.5424 30.6424L32.4304 29.0717H28.0938V32.2139H26.4635V27.8679ZM34.1141 27.3436C34.8951 26.9528 34.9182 25.8393 34.1564 25.339C33.8501 25.1376 33.4977 25.1129 30.9843 25.1129H28.1569L28.085 27.5634H30.8797C33.2894 27.5634 33.7353 27.5331 34.1141 27.3436Z" fill="currentColor" /> </svg></div><p style="margin-top:14px" data-t="L.mainPage.landingSection.description"></p><div class="fsoc" id="fsoc"></div></div>
+      <div><h3>Menu</h3><ul id="fnav"></ul></div>
+      <div><h3 data-t="L.contactPage.locations.workshop"></h3><p>pl. Grunwaldzki 61<br>Akademik T-3 „Straszny Dwór”<br>50-366 Wrocław</p><h3 style="margin-top:20px" data-t="L.contactPage.locations.location"></h3><p>ul. Łukasiewicza 5/7<br>50-370 Wrocław</p></div>
+      <div><h3 data-t="L.footer.mailUs"></h3><a class="fmail" href="mailto:pwrinspace@pwr.edu.pl">pwrinspace@pwr.edu.pl</a></div>
+    </div>
+    <div class="fine"><span>© 2026 PWr in Space</span><span data-th="c.fine"></span></div>
+  </div>
+</footer>
+
+<script type="application/json" id="data">{"team":[["teamDep.Zarzad",[["Mateusz Pilecki","teamRoles.ZarzadLead","member103"],["Aleksandra Olszewska","teamRoles.ZarzadOrg","member12"],["Michał Żywarski","teamRoles.ZarzadTech","member69"],["Piotr Prabucki","teamRoles.ZarzadLogist","member59"],["Michał Grzebielec","teamRoles.ZarzadKasa","member39"]]],["teamDep.PM",[["Oliwia Opoń","teamRoles.PMR8","member1"],["Stanisław Posacki","teamRoles.PMR8","member4"],["Michał Żywarski","teamRoles.PMR9","member69"],["Marcin Śron","teamRoles.PMGniazdo","member81"],["Jędrzej Szczepankiewicz","teamRoles.PMRnD","member9"]]],["teamDep.Liderzy",[["Mateusz Kluczka","teamRoles.LeadEle","member36"],["Patryk Melwiński","teamRoles.LeadEle","member28"],["Alan Zapała","teamRoles.LeadGS",""],["Maciej Solecki","teamRoles.LeadLiquid","member96"],["Weronika Golańska","teamRoles.LeadLiquid","member98"],["Gosia Michalik","teamRoles.LeadStruct","member47"],["Julia Jasińska","teamRoles.LeadRecovery",""],["Karol Bogacz","teamRoles.LeadPayload","member32"],["Jędrzej Maliga","teamRoles.LeadControl","member29"],["Konrad Fura","teamRoles.LeadASTRA","member123"],["Anna Sokołowska","teamRoles.LeadHybrid","member64"],["Beata Kuczak","teamRoles.LeadHybrid",""],["Zofia Biernacka","teamRoles.LeadAero","member49"],["Piotr Mielczarek","teamRoles.LeadMarketing","member21"],["Radosław Pogodziński","teamRoles.LeadBiz","member61"],["Piotr Mielczarek","teamRoles.LeadPoliEnt","member21"]]],["teamDep.Marketing",[["Piotr Mielczarek","teamRoles.LeadMarketing","member21"],["Julia Łuczak","teamRoles.marketingLead","member18"],["Joanna Król","teamRoles.marketingLead","member6"],["Gabriela Golbiak","teamRoles.marketingLead","member25"],["Kinga Jańczak","teamRoles.marketingLead","member26"],["Md Ali Ashraf Yad","teamRoles.marketingLead",""],["Mikołaj Skiba","teamRoles.marketingLead","member23"],["Szymon Rzewuski","teamRoles.marketingLead","member19v2"],["Zofia Zaworska","teamRoles.marketingLead",""],["Zuzanna Ignaszak","teamRoles.marketingLead","member20"]]],["teamDep.EleSoft",[["Mateusz Kluczka","teamRoles.LeadEle","member36"],["Patryk Melwiński","teamRoles.LeadEle","member28"],["Bartosz Kamieniarz","teamRoles.EleLead","member8"],["Igor Szuniewicz","teamRoles.EleLead","member7"],["Aleksandra Grzela","teamRoles.EleLead","member37"],["Dominik Borowski","teamRoles.EleLead","member31"],["Dominik Burgfeld","teamRoles.EleLead","member41"],["Ewa Kasprzak","teamRoles.EleLead","member2v2"],["Jakub Kasprzyk","teamRoles.EleLead",""],["Jędrzej Maliga","teamRoles.EleLead","member29"],["Kajetan Kwiecień","teamRoles.EleLead","member30"],["Karol Bogacz","teamRoles.EleLead","member32"],["Maciej Binczarowski","teamRoles.EleLead","member33"],["Mateusz Kłosiński","teamRoles.EleLead","member40"],["Michał Grzebielec","teamRoles.EleLead","member39"],["Mikołaj Domaradzki","teamRoles.EleLead",""],["Paweł Morawski","teamRoles.EleLead","member38"],["Paweł Topolski","teamRoles.EleLead",""],["Stanisław Posacki","teamRoles.EleLead","member4v2"],["Szymon Rzewuski","teamRoles.EleLead","member19v2"],["Yahor Haurylenka","teamRoles.EleLead",""]]],["teamDep.GS",[["Alan Zapała","teamRoles.LeadGS",""],["Tadeusz Zięba","teamRoles.GSLead","member13"],["Tymoteusz Pytko","teamRoles.GSLead","member14"],["Adam Szymański","teamRoles.GSLead","member62"],["Anna Sokołowska","teamRoles.GSLead","member64"],["Artur Okulicz-Kozaryn","teamRoles.GSLead","member63"],["Bianka Napiórkowska","teamRoles.GSLead","member3v2"],["Franciszek Bereza","teamRoles.GSLead","member60"],["Igor Szuniewicz","teamRoles.GSLead","member7v2"],["Jakub Roesler","teamRoles.GSLead",""],["Joanna Król","teamRoles.GSLead","member6v2"],["Julia Szafron","teamRoles.GSLead","member58"],["Mateusz Kozyra","teamRoles.GSLead","member130"],["Michał Dybka","teamRoles.GSLead","member65"],["Mikołaj Kubik","teamRoles.GSLead","member10v2"],["Oliwia Opoń","teamRoles.GSLead","member1v2"],["Piotr Prabucki","teamRoles.GSLead","member59"],["Radosław Pogodziński","teamRoles.GSLead","member61"],["Stanisław Posacki","teamRoles.GSLead","member4v2"],["Stanisław Tuchołka","teamRoles.GSLead",""],["Szymon Rzewuski","teamRoles.GSLead","member19v2"],["Łukasz Ciorga","teamRoles.GSLead","member56"]]],["teamDep.Struktura",[["Gosia Michalik","teamRoles.LeadStruct","member47"],["Maja Grygierczyk","teamRoles.StrukturaLead","member11"],["Aleksandra Zieleźny","teamRoles.StrukturaLead","member73"],["Alex Zorenko","teamRoles.StrukturaLead","member72"],["Beata Kuczak","teamRoles.StrukturaLead",""],["Dariusz Kocur","teamRoles.StrukturaLead","member68"],["Dominik Korzeniowski","teamRoles.StrukturaLead","member74"],["Jakub Markowski","teamRoles.StrukturaLead","member75"],["Ksawery Tyszkiewicz","teamRoles.AreoLead","member46"],["Maciej Liwoch","teamRoles.StrukturaLead","member70"],["Marta Perner","teamRoles.StrukturaLead","member53"],["Michał Żywarski","teamRoles.StrukturaLead","member69"],["Natalia Jachwan","teamRoles.StrukturaLead","member77"]]],["teamDep.Odzysk",[["Julia Jasińska","teamRoles.LeadRecovery",""],["Aleksandra Olszewska","teamRoles.OdzyskLead","member12"],["Aleksandra Snopek","teamRoles.OdzyskLead",""],["Jakub Gienieczko","teamRoles.OdzyskLead","member79"],["Marcin Śron","teamRoles.OdzyskLead","member81"],["Małgorzata Łukasik","teamRoles.OdzyskLead","member87"],["Natasza Kuras","teamRoles.OdzyskLead","member17"],["Kacper Marciniak","teamRoles.OdzyskLead","member110"],["Jakub Szostek","teamRoles.OdzyskLead","member111"],["Jakub Jędrzkiewicz","teamRoles.OdzyskLead","member112"],["Adam Domachowski","teamRoles.OdzyskLead","member27"]]],["teamDep.Payload",[["Karol Bogacz","teamRoles.LeadPayload","member32"],["Arkadiusz Wilczyński","teamRoles.PayloadLead","member15"],["Aleksander Szyszka","teamRoles.PayloadLead","member5v2"],["Daniel Tsiunchyk","teamRoles.PayloadLead",""],["Jakub Mnich","teamRoles.PayloadLead","member82"],["Wiktoria Kaźmierczak","teamRoles.PayloadLead","member83"]]],["teamDep.Silniki",[["Maciej Solecki","teamRoles.LeadLiquid","member96"],["Weronika Golańska","teamRoles.LeadLiquid","member98"],["Jędrzej Szczepankiewicz","teamRoles.SilnikiLead","member9"],["Mikołaj Kubik","teamRoles.SilnikiLead","member10"],["Cezary Surmiak","teamRoles.SilnikiLead","member99"],["Dawid Wareliś","teamRoles.SilnikiLead","member85"],["Dawid Wólkiewicz","teamRoles.SilnikiLead",""],["Filip Wabiszewski","teamRoles.SilnikiLead","member93"],["Franciszek Tarasek","teamRoles.SilnikiLead","member95"],["Gabriela Kumorowska","teamRoles.SilnikiLead","member101"],["Jakub Czerniec","teamRoles.SilnikiLead",""],["Julia Pęczkowska","teamRoles.SilnikiLead","member84"],["Ksawery Tyszkiewicz","teamRoles.SilnikiLead","member46"],["Marcel Muszyński","teamRoles.SilnikiLead","member121"],["Marcin Kanarszczuk","teamRoles.SilnikiLead","member100"],["Mateusz Grodziński","teamRoles.SilnikiLead","member122"],["Mateusz Wdowiak","teamRoles.SilnikiLead","member43"],["Paweł Nowicki","teamRoles.SilnikiLead","member90"],["Piotr Poławski","teamRoles.SilnikiLead","member89"],["Szymon Jelonkiewicz","teamRoles.SilnikiLead","member86"],["Tymoteusz Mączyński","teamRoles.SilnikiLead","member94"],["Zuzanna Ganczar","teamRoles.SilnikiLead","member97"],["Łukasz Ciorga","teamRoles.SilnikiLead","member56"]]],["teamDep.ACS",[["Jędrzej Maliga","teamRoles.LeadControl","member29"],["Mateusz Pilecki","teamRoles.ACS","member103"],["Bolesław Matusik","teamRoles.ACS",""],["Jakub Seemann","teamRoles.ACS","member102"],["Manfred Gawlas","teamRoles.ACS","member42"],["Mateusz Kłosiński","teamRoles.ACS","member40"],["Michał Żywarski","teamRoles.ACS","member69"],["Patryk Niczke","teamRoles.ACS",""],["Szymon Cieplik","teamRoles.ACS",""]]],["teamDep.Buisness",[["Radosław Pogodziński","teamRoles.LeadBiz","member61"],["Szymon Rzewuski","teamRoles.BuisnessLead","member19"],["Ewa Kasprzak","teamRoles.BuisnessLead","member2v2"],["Marta Puzoń","teamRoles.BuisnessLead",""],["Mateusz Jonasz","teamRoles.BuisnessLead","member120"]]],["teamDep.Aero",[["Zofia Biernacka","teamRoles.LeadAero","member49"],["Zofia Peter","teamRoles.AreoLead","member44"],["Jakub Jankiewicz","teamRoles.AreoLead",""],["Jakub Markowski","teamRoles.AreoLead","member50"],["Jakub Pawłucki","teamRoles.AreoLead","member48"],["Jerzy Kosterka","teamRoles.AreoLead","member51"],["Mateusz Wdowiak","teamRoles.AreoLead","member43"],["Mikołaj Festo","teamRoles.AreoLead","member54"]]]],"tproj":[["teamProject.MACKI",[["Michał Kos","teamProjectRoles.MACKI","member34"],["Jacek Grzegorzewski","teamProjectRoles.MACKI","member104"],["Jakub Siuda","teamProjectRoles.MACKI","member105"],["Kuba Szwagierczak","teamProjectRoles.MACKI","member106"],["Patryk Śliwa","teamProjectRoles.MACKI","member107"],["Konrad Zaprucki","teamProjectRoles.MACKI","member108"],["Wiktoria Mrowiec","teamProjectRoles.MACKI","member109"],["Krzysztof Gliwiński","teamProjectRoles.MACKI","member118"]]],["teamProject.Hybrid",[["Anna Sokołowska","teamRoles.LeadHybrid","member64"],["Beata Kuczak","teamRoles.LeadHybrid",""],["Dominik Jaszczyk","teamProjectRoles.Hybrid","member115"],["Szymon Pilszka","teamProjectRoles.Hybrid","member88"],["Adrian Wilczek","teamProjectRoles.Hybrid","member91"],["Jakub Markowski","teamProjectRoles.Hybrid","member50"],["Julia Mesjasz","teamProjectRoles.Hybrid","member116"],["Kacper Krysiński","teamProjectRoles.Hybrid","member55"],["Karol Spychalski","teamProjectRoles.Hybrid","member117"],["Manfred Gawlas","teamProjectRoles.Hybrid","member42"],["Mateusz Wdowiak","teamProjectRoles.Hybrid","member43"],["Aleksandra Zieleźny","teamProjectRoles.Hybrid","member73"],["Tymoteusz Mączyński","teamProjectRoles.Hybrid","member94"],["Zofia Peter","teamProjectRoles.Hybrid","member44"]]],["teamProject.Astrum",[["Aleksander Szyszka","teamProjectRoles.Astrum","member5v2"],["Mateusz Pilecki","teamProjectRoles.Astrum","member103"],["Julia Mesjasz","teamProjectRoles.Astrum","member116"],["Kacper Krysiński","teamProjectRoles.Astrum","member55"],["Zofia Peter","teamProjectRoles.Astrum","member44"],["Aleksandra Olszewska","teamProjectRoles.Astrum","member12v2"],["Arkadiusz Wilczyński","teamProjectRoles.Astrum","member15v2"]]],["teamProject.ASTRA",[["Konrad Fura","teamRoles.LeadASTRA","member123"],["Szymon Rzewuslki","teamProjectRoles.ASTRA","member19v2"],["Michał Żywarski","teamProjectRoles.ASTRA","member69"],["Wojciech Jasiak","teamProjectRoles.ASTRA","member45"],["Ewa Kasprzak","teamProjectRoles.ASTRA","member2v2"],["Zuzanna Ignaszak","teamProjectRoles.ASTRA","member20"],["Filip Gawlik","teamProjectRoles.ASTRA","member124"]]],["teamProject.RamJet",[["Michał Dybka","teamProjectRoles.RamJet","member65"],["Aleksandra Zieleźny","teamProjectRoles.RamJet","member73"],["Łukasz Ciorga","teamProjectRoles.RamJet","member56"],["Dominik Jaszczyk","teamProjectRoles.RamJet","member115"],["Marcin Kanarszczuk","teamProjectRoles.RamJet","member100"],["Gabriela Kumorowska","teamProjectRoles.RamJet","member101"],["Mateusz Wdowiak","teamProjectRoles.RamJet","member43"],["Manfred Gawlas","teamProjectRoles.RamJet","member42"],["Michał Żywarski","teamProjectRoles.RamJet","member69"],["Mateusz Kozyra","teamProjectRoles.RamJet","member130"],["Dariusz Kocur","teamProjectRoles.RamJet","member68"],["Jakub Łuc","teamProjectRoles.RamJet","member92"],["Szymon Rzewuslki","teamProjectRoles.RamJet","member19v2"],["Franciszek Tomczak","teamProjectRoles.RamJet","member128"]]],["teamDep.Aero",[["Zofia Biernacka","teamRoles.LeadAero","member49"],["Zofia Peter","teamRoles.AreoLead","member44"],["Jakub Jankiewicz","teamRoles.AreoLead",""],["Manfred Gawlas","teamRoles.AreoLead","member42"],["Mateusz Wdowiak","teamRoles.AreoLead","member43"],["Jakub Pawłucki","teamRoles.AreoLead","member48"],["Jakub Markowski","teamRoles.AreoLead","member50"],["Jerzy Kosterka","teamRoles.AreoLead","member51"],["Urszula Wasilewska","teamRoles.AreoLead","member52"],["Mikołaj Festo","teamRoles.AreoLead","member54"],["Kacper Krysiński","teamRoles.AreoLead","member55"],["Franciszek Tomczak","teamRoles.AreoLead","member128"],["Piotr Paczkowski","teamRoles.AreoLead","member125"],["Michał Surlej","teamRoles.AreoLead","member131"]]]],"sp":[{"f":"pwr.webp","n":"Politechnika Wrocławska","u":"https://pwr.edu.pl/","lt":0,"f2":"pwr.webp","w":130,"hd":1,"w3":130},{"f":"w10.webp","n":"Wydział Mechaniczny Politechniki Wrocławskiej","u":"https://wm.pwr.edu.pl/","lt":1,"f2":"w10.webp","w":60,"hd":1,"w3":60},{"f":"w12n.webp","n":"Wydział Elektroniki, Fotoniki i Mikrosystemów Politechniki Wrocławskiej","u":"https://wefim.pwr.edu.pl/","lt":0,"f2":"w12n.webp","w":64,"hd":0,"w3":64},{"f":"manus.webp","n":"Fundacja Manus przy Politechnice Wrocławskiej","u":"https://manus.pl/","lt":1,"f2":"manus.webp","w":103,"hd":1,"w3":103},{"f":"tarczynski.webp","n":"Tarczyński S.A. logo","u":"https://www.tarczynski.pl/","lt":0,"f2":"tarczynski.webp","w":79,"hd":0,"w3":79},{"f":"ministerstwoEdukacjiNauki.webp","n":"Ministerstwo Edukacji i Nauki","u":"https://www.gov.pl/web/edukacja-i-nauka","lt":1,"f2":"ministerstwoEdukacjiNauki.webp","w":124,"hd":1,"w3":123},{"f":"airproducts.webp","n":"Air Products logo","u":"https://www.airproducts.com.pl/","lt":0,"f2":"airproducts.webp","w":130,"hd":0,"w3":129},{"f":"computercontrols.webp","n":"Computer Controls logo","u":"https://www.ccontrols.net/","lt":0,"f2":"computercontrols.webp","w":135,"hd":0,"w3":135},{"f":"ilot.webp","n":"ILot logo","u":"https://ilot.lukasiewicz.gov.pl/","lt":1,"f2":"ilot.webp","w":94,"hd":1,"w3":94},{"f":"symkom.webp","n":"Symkom logo","u":"https://symkom.pl","lt":1,"f2":"symkom.webp","w":129,"hd":1,"w3":129},{"f":"ansys.svg","n":"Ansys part of Synopsys - Select Channel Partner logo","u":"https://www.ansys.com","lt":1,"f2":"ansys.webp","w":110,"hd":1,"w3":110},{"f":"solidexpert.webp","n":"Solid Expert logo","u":"https://solidexpert.com/","lt":0,"f2":"solidexpert.webp","w":136,"hd":0,"w3":136},{"f":"pmi.webp","n":"PMI outsourcing logo","u":"https://pmi-outsourcing.pl/","lt":0,"f2":"pmi.webp","w":71,"hd":0,"w3":71},{"f":"scanway.webp","n":"Scanway Space logo","u":"https://scanway.space","lt":1,"f2":"scanway.webp","w":170,"hd":1,"w3":170},{"f":"mitutoyo.webp","n":"Mitutoyo logo","u":"https://mitutoyo.pl/pl_pl","lt":0,"f2":"mitutoyo.webp","w":120,"hd":0,"w3":120},{"f":"wilhelm.webp","n":"Wilhelm logo","u":"https://wilhelm-rd.eu/","lt":1,"f2":"wilhelm.webp","w":72,"hd":1,"w3":72},{"f":"wurthelektronik.webp","n":"Wurth Elektronik logo","u":"https://www.we-online.com/","lt":1,"f2":"wurthelektronik.webp","w":94,"hd":1,"w3":94},{"f":"wenaproject.webp","n":"Wena Project logo","u":"https://www.facebook.com/people/Wena-Project/100060722259559/","lt":1,"f2":"wenaproject.webp","w":69,"hd":1,"w3":69},{"f":"ppk.webp","n":"PPK Precision Engineering logo","u":"https://precision-engineering.pl/","lt":1,"f2":"ppk.webp","w":143,"hd":1,"w3":143},{"f":"enders.webp","n":"Endress + Hausert logo","u":"https://www.pl.endress.com/pl","lt":1,"f2":"enders.webp","w":170,"hd":1,"w3":170},{"f":"swagelok.webp","n":"Swagelok logo","u":"https://poland.swagelok.com/pl","lt":0,"f2":"swagelok.webp","w":116,"hd":0,"w3":94},{"f":"greenCell.webp","n":"Green Cell logo","u":"https://greencell.global/pl/","lt":1,"f2":"greenCell.webp","w":162,"hd":1,"w3":162},{"f":"edytor.webp","n":"Drukarnia Edytor logo","u":"https://www.edytor-studio.pl/","lt":1,"f2":"edytor.webp","w":112,"hd":1,"w3":112},{"f":"overleaf.webp","n":"Overleaf logo","u":"https://www.overleaf.com/","lt":0,"f2":"overleaf.webp","w":111,"hd":0,"w3":111},{"f":"wenagroup.webp","n":"Wena Group logo","u":"http://www.wenagroup.com/","lt":0,"f2":"wenagroup.webp","w":88,"hd":0,"w3":88},{"f":"tkmprojekt.webp","n":"TKM Projekt logo","u":"https://tkm-projekt.com/","lt":1,"f2":"tkmprojekt.webp","w":170,"hd":1,"w3":170},{"f":"aluxprofile.webp","n":"Alux Profile logo","u":"https://www.aluxprofile.com/","lt":0,"f2":"aluxprofile.webp","w":93,"hd":0,"w3":93},{"f":"polskaswiatu.webp","n":"Polska Światu logo","u":"https://polskaswiatu.pl/","lt":1,"f2":"polskaswiatu.webp","w":164,"hd":1,"w3":164},{"f":"fiberlogy.webp","n":"Fiberlogy logo","u":"https://fiberlogy.com/pl/","lt":0,"f2":"fiberlogy.webp","w":130,"hd":0,"w3":130},{"f":"dewesoft.webp","n":"Dewesoft logo","u":"https://dewesoft.com/","lt":1,"f2":"dewesoft.webp","w":165,"hd":1,"w3":165},{"f":"jumo.webp","n":"JUMO logo","u":"https://www.jumo.pl/","lt":1,"f2":"jumo.webp","w":102,"hd":1,"w3":102},{"f":"miwgroup.webp","n":"MiW group logo","u":"https://miw.group/","lt":1,"f2":"miwgroup.webp","w":96,"hd":1,"w3":96},{"f":"glm.webp","n":"GLM logo","u":"http://www.glm-okna.pl/","lt":1,"f2":"glm.webp","w":82,"hd":1,"w3":82},{"f":"whiteelectronics.webp","n":"White Electronics logo","u":"https://whiteelectronics.pl/","lt":0,"f2":"whiteelectronics.webp","w":123,"hd":1,"w3":135}],"nl":[{"id":"logo","f":"logo.png","alt":"PWr in Space logo","orig":"logo.png"},{"id":"group-87","f":"group-87.svg","alt":"Newsletter graphic","orig":"Group 87.svg"},{"id":"image1","f":"image1.jpg","alt":"Newsletter image 1","orig":"image1.jpg"},{"id":"image2","f":"image2.jpg","alt":"Newsletter image 2","orig":"image2.jpg"},{"id":"image3","f":"image3.jpg","alt":"Newsletter image 3","orig":"image3.jpg"},{"id":"image4","f":"image4.jpg","alt":"Newsletter image 4","orig":"image4.jpg"},{"id":"image5","f":"image5.jpg","alt":"Newsletter image 5","orig":"image5.jpg"},{"id":"image6","f":"image6.jpg","alt":"Newsletter image 6","orig":"image6.jpg"},{"id":"dni-info","f":"dni-info.jpg","alt":"Dni Info","orig":"DniInfo.jpg"},{"id":"far-out-comp","f":"far-out-comp.jpg","alt":"Far Out Comp","orig":"FarOutComp.jpg"},{"id":"festyn-olesnica","f":"festyn-olesnica.jpg","alt":"Festyn Olesnica","orig":"FestynOlesnica.jpg"},{"id":"kfb-laby","f":"kfb-laby.jpg","alt":"KFB Laby","orig":"KFBLaby.jpg"},{"id":"river-cup","f":"river-cup.jpg","alt":"River Cup","orig":"RiverCup.jpg"},{"id":"Czeroc","f":"Czeroc.jpg","alt":"czeroc","orig":"Czeroc.jpg"},{"id":"ZaproszenieDlaSponsorow","f":"ZaproszenieDlaSponsorow.jpg","alt":"ZaproszenieDlaSponsorow","orig":"ZaproszenieDlaSponosrow.jpg"},{"id":"Zaproszenie_Normalne","f":"Zaproszenie_Normalne.jpg","alt":"ZaproszenieDlaSponsorow","orig":"Zaproszenie_Normalne.jpg"},{"id":"Zaproszenie_KO","f":"Zaproszenie_KO.jpg","alt":"ZaproszenieDlaSponsorow","orig":"Zaproszenie_KO.jpg"},{"id":"ZAPROSZENIE_28.08.png","f":"ZAPROSZENIE_28.08.png.jpg","alt":"ZAPROSZENIE_28.08.png","orig":"ZAPROSZENIE_28.08.png"}],"L":{"pl":{"navbar":{"home":"Strona główna","aboutUs":"O nas","awards":"Osiągnięcia","projects":"Projekty","departments":"Działy","team":"Zespół","joinUs":"Dołącz do nas","sponsors":"Sponsorzy","news":"Aktualności","contact":"Kontakt","language":"EN"},"footer":{"mailUs":"NAPISZ DO NAS MAILA!"},"mainPage":{"landingSection":{"title":"PWR IN SPACE","description":"Koło Naukowe Wydziału Mechanicznego Politechniki Wrocławskiej","buttons":{"projects":"KONTAKT Z NAMI","sponsors":"NASI SPONSORZY"},"numbers":{"members":"CZŁONKÓW","year":"ROK ZAŁOŻENIA","starts":"STARTÓW"},"beforeRecrutation":"Rekrutujemy za:","activeRecrutation":"Dołącz do nas!","afterRecrutation":"Rekrutacja zakończona"},"aboutUs":{"header":"O NAS","text":"PWr in Space to koło naukowe działające przy Politechnice Wrocławskiej już od 2017 roku.\nTworzymy zespół 115 osób, które łączy wspólne zamiłowanie do rakiet, technologii kosmicznych i poszerzaniu wiedzy o kosmosie. Mimo, iż samo koło działa na Wydziale Mechanicznym, dzięki interdyscyplinarności swoich projektów, zrzesza studentów z całej Politechniki Wrocławskiej. Naszym głównym przedsięwzięciem jest projekt PoliWRocket - zakładający budowę eksperymentalnych rakiet sondujących. Nasze konstrukcje tworzymy samodzielnie - począwszy od fazy projektowej, przez modelowanie 3D oraz prace warsztatowe, rozwijając przy tym swoją wiedzę i umiejętności techniczne. Do tej pory udało nam się skonstruować 9 głównych rakiet i odbyć 18 udanych lotów. Co roku uczestniczymy w studenckich zawodach rakietowych Spaceport America Cup w Stanach Zjednoczonych i European Rocketry Challenge w Portugalii, by konkurować z drużynami z całego świata.","planet1":"ŁĄCZY","planet2":"NAS","planet3":"PASJA"},"ourProjects":{"title":"NASZE PROJEKTY","rockets":{"R1":{"name":"MICRO","description":"Pierwsza rakieta stworzona przez koło. Konstrukcja była mieszanką kartonu z włóknem szklanym na korpusach i węglowym na lotkach. Głowica była stworzona przez drukarkę 3D. Celem tej rakiety była nauka tworzenia rakiet - projektowania, wykonywania oraz składania, z tego względu silnik został zakupiony."},"R2":{"name":"SETKA","description":"Rakieta testowa, stworzona z myślą o tanim i szybkim testowaniu komponentów do większej rakiety R3. Do rakiety został zaprojektowany oraz wykonany pierwszy silnik koła “Silnik A” o ciągu 450 N, długości 354 mm oraz średnicy 45 mm. W rakiecie testowane były różne systemy odzysku i elektroniczne."},"R3":{"name":"DZIEWIĘĆDZIESIĄTKA DZIEWIĄTKA","description":"Pierwsza rakieta stworzona pod zawody Spaceport America Cup 2019. Rakieta wyposażona była w “Silnik B” - hybrydowy silnik rakietowy o ciągu 1600 N, którego utleniaczem był podtlenek azotu, a paliwem polipropylen. Został wykonany dwustopniowy system odzysku, dzięki któremu rakieta bezpiecznie wróciła na Ziemię, pozwalając drużynie zająć 5 miejsce z apogeum 4200 m."},"R2S":{"name":"BLUE DRAGON","description":"Kolejna rakieta testowa, oraz szansa dla nowych osób na naukę budowy rakiety od początku do końca. Konstrukcja bazowana na rakiecie R2, natomiast do stworzenia jej korpusów użyliśmy niewykorzystane korpusy zapasowe R3. Wyposażona w silnik na paliwo stałe, rakieta poleciała na wydarzeniu “Loty Rakiet Eksperymentalnych” organizowanych co roku przez Polskie Towarzystwo Rakietowe."},"R4S":{"name":"LYNX (testowa)","description":"Rakieta testowa, stworzona aby testować moduły i rozwiązania do kolejnej rakiety R4. Rakieta pozwoliła na testy modułu aktywnej kontroli lotu ACS, jak również nowej elektroniki i systemu odzysku. Rakieta odbyła dwa loty - na LRE oraz Festiwalu Meteor."},"R4":{"name":"LYNX","description":"Rakieta z silnikiem hybrydowym “Silnik C”, napędzanym na podtlenek azotu oraz żywicę epoksydową z aluminium. Lynx leciała na zawodach European Rocketry Challenge 2021 w Portugalii. Przy osiągnięciu apogeum około 2700 m drużyna zdobyła 2 miejsce w kategorii 3k Hybrid SRAD oraz nagrodę “Best Design” za najlepszą implementację projektu ze wszystkich drużyn na zawodach."},"R4V2":{"name":"PINK PANTHER","description":"Rakieta była ulepszeniem swojej poprzedniczki R4, dostając ten sam silnik hybrydowy. Zostały poprawione poprzednie błędy konstrukcyjne, a także zoptymalizowano rozwiązania. Rakieta brała udział w zawodach Spaceport America Cup 2022 w Nowym Meksyku, gdzie nasza drużyna zdobyła 2. miejsce w swojej kategorii 10k Hybrid, Liquid&Others."},"R5":{"name":"AURORA","description":"W Aurorze dokonano zmian w strukturze rakiety i jej butli, oraz zmodyfikowano system elektroniczny. Do tego przebudowany został główny komputer, oraz stworzona została całkiem nowa, 12-metrowa wyrzutnia. Rakieta brała udział w zawodach Spaceport America Cup 2023 w Nowym Meksyku, gdzie nasza drużyna zdobyła 2. miejsce w swojej kategorii 10k SRAD Hybrid."},"R6":{"name":"AETHER","description":"W Aether zmodyfikowano system odzyskiwania rakiety oraz ulepszono elektronikę poprzez dodanie nowych modułów i wprowadzenie ulepszeń konstrukcyjnych. Przebudowano także aparaturę przygotowującą rakietę do startu. Zmieniono metody stosowane w strukturze nośnej oraz zoptymalizowano jej elementy. Rakieta zdobyła II miejsce na zawodach Spaceport America Cup 2024 w kategorii 10k SRAD Hyrid/Liquid, które odbyły się w Nowym Meksyku, USA."},"R7":{"name":"TOGETHER","description":"R7 Together to pierwsza rakieta na paliwo ciekłe opracowana przez nasze Koło. Napędza ją silnik \"Nova\", wykorzystujący etanol jako paliwo, podtlenek azotu jako utleniacz oraz azot jako gaz doprężający. Projekt wprowadził również innowacyjne rozwiązania, m.in. system aktywnego sterowania trajektorią, kompaktowy system odzysku bez pirotechniki oraz mechanizm zwalniający rakietę z wyrzutni w odpowiednim momencie.\nOkleina rakiety zaprojektowana została wraz z dziećmi, którymi opiekuje się fundacja Akademia Przyszłości. Rakieta zadebiutowała na zawodach European Rocketry Challenge 2025, zdobywając III miejsce w kategorii Payload."},"specs":{"length":"DŁUGOŚĆ RAKIETY","thrust":"CIĄG RAKIETY","weight":"WAGA RAKIETY","velocity":"PRĘDKOŚĆ RAKIETY"}}},"ourSponsors":{"header":"NASI SPONSORZY"}},"contactPage":{"header":"KONTAKT","title":"NAPISZ DO NAS!","subtitle":"Skontaktuj się z nami przez naszego maila lub social media!","president":"Prezes Zarządu","prPresident":"Wiceprezes ds. biznesu & HR","findUs":"GDZIE NAS ZNALEŹĆ?","locations":{"workshop":"Nasz warsztat","location":"Nasza lokalizacja"}},"sponsorsPage":{"header":"SPONSORZY"},"TeamPage":{"header":"ZESPÓŁ"},"aboutUsPage":{"header":"O NAS","firstParagraph":{"title":"INTRO","subtitle":"HISTORIA KOŁA","text":"Koło Naukowe PWr in Space powstało w 2017 roku, kiedy to kilkanaście osób połączyło wspólne zamiłowanie do kosmosu. Pierwszą rakietą wykonaną przez założycielski zespół była R1 Micro, która miała zaledwie 750 mm i 0,8 kg. Oprócz pracy technicznej wykonywanej w kole, studenci od początku działalności chętnie brali udział w konferencjach, warsztatach i szkoleniach, dzięki którym mieli okazję poznać nowe firmy, organizacje i ich nowoczesne rozwiązania technologiczne. Dzięki zaangażowaniu członków koła, udało się zainteresować sponsorów i zachęcić ich do współpracy. Już po dwóch latach żmudnej pracy i zdobywania potrzebnej wiedzy, udało nam się pojechać na pierwsze zawody Spaceport America Cup 2019 w Stanach Zjednoczonych, w których zajęliśmy 5. miejsce. Dla tak młodego zespołu było to ogromne wyróżnienie. Tak zaczęła się przygoda koła z zawodami i rywalizacją z drużynami z całego świata."},"secondParagraph":{"title":"O NAS","subtitle":"KIM JESTEŚMY","text":"Obecnie w PWr in Space działa aktywnie kilkadziesiąt osób, realizując dwa projekty: PoliWRocket i PoliFloater. Wykorzystują w nich nowoczesne technologie w zakresie oprogramowania, materiałów kompozytowych, druku 3D oraz spiekania materiałów. Koło naukowe wypracowało przez te kilka lat działalności innowacyjne rozwiązania, które doceniają sędziowie na międzynarodowych zawodach czy firmy z branży kosmicznej. Jest to m.in. silnik hybrydowy, system aktywnego sterowania trajektorią rakiety w locie czy zastosowanie nawijarki do wykonania brył obrotowych. Mimo, iż samo koło działa na Wydziale Mechanicznym, zrzesza studentów z całej Politechniki Wrocławskiej. Naszym najnowszym, a zarazem najbardziej ambitnym przedsięwzięciem była budowa rakiety R5 o napędzie hybrydowym, zdolnej do osiągnięcia apogeum 3048 metrów (10000 stóp) oraz wyniesienia ładunku o masie przynajmniej 4 kilogramów. Liczby te nie są przypadkowe, a odwołują się do konkurencji, w której rakieta R5 startowała i odnosiła sukcesy, jak 2. miejsce na wspomnianym konkursie SAC 2023. Wszystkie moduły i elementy rakiety, włącznie z silnikiem, elektroniką krytyczną, strukturą nośną czy modułem odzysku zostały przez nas starannie zaprojektowane i wykonane."},"numbers":{"firstNumber":"CZŁONKÓW","secondNumber":"ROK ZAŁOŻENIA","thirdNumber":"STARTÓW"}},"projects":{"header":"PROJEKTY","firstParagraph":{"title":"PROJEKT LIQUID","subtitle":"SILNIK NA PALIWO CIEKŁE","text":"Projekt zakłada budowę, testy oraz rozwój silnika na ciekłe materiały pędne, wykorzystujący podtlenek azotu jako utleniacz. Silnik ten zostanie użyty jako napęd rakiety budowanej przez Koło Naukowe i wystartowanej na międzynarodowych zawodach w Portugalii. Ten projekt pozwala na zdobycie praktycznych umiejętności inżynierskich, a także na realizację ambitnych celów badawczo-rozwojowych w dziedzinie technologii rakietowych. Projekt finansowany jest z środków Funduszu Aktywności Studenckiej FAST 2024 dzięki wspraciu miasta Wrocław oraz Wrocławskiego Centrum Akademickiego.","details":"Specyfikacja silnika: \nPaliwo: etanol\nUtleniacz: podtlenek azotu\nCiąg silnika: 3 000 N"},"secondParagraph":{"title":"PROJEKT CELESTIA","subtitle":"ZINTEGROWANA PLATFORMA STARTOWA RAKIET SONDUJĄCYCH CELESTIA","text":"Projekt zakłada zaprojektowanie, budowę oraz przetestowanie Platformy Startowej. Została użyta do wystrzelenia rakiety sondującej R6 \"Aether\" na międzynarodowych zawodach European Rocketry Challenge 2024, a jej rozwój jest kontynuowany w celu usprawnienia użytkowania oraz zwiększenia jej możliwości.","details":"Platformy Startowej składa się z: \n- wyrzutnia \n- systemem wizyjny mający na celu podtrzymywanie bezpośredniej łączności zespołu z Platformą Startową \n- mocowanie do robotycznego ramienia tankującego \n- mocowanie do systemu hydraulicznego odpowiedzialnego za zatankowanie rakiety."},"numbers":{"firstNumber":"LAT DZIAŁALNOŚCI","secondNumber":"ZBUDOWANYCH RAKIET","thirdNumber":"AKTYWNYCH PROJEKTÓW"}},"joinUsPage":{"header":"DOŁĄCZ DO NAS","form":"FORMULARZ","notNow":"Obecnie nie prowadzimy rekrutacji","recrutationEnds":"Rekrutacja kończy się za:"},"ProjectsSection":{"header":"PROJEKTY"},"teamDep":{"Zarzad":"Zarząd","PM":"Menadżerowie projektów","Liderzy":"Liderzy","EleSoft":"Elektronika i Software","Marketing":"PR i Marketing","GS":"Ground Support","Aero":"Aerodynamika","Struktura":"Struktura","Odzysk":"Odzysk","Payload":"Payload","Silniki":"Silniki","ACS":"Sterowanie","Buisness":"Biznes"},"teamRoles":{"ZarzadLead":"Prezes Zarządu","ZarzadOrg":"Wiceprezes ds. rozwoju organizacji","ZarzadTech":"Wiceprezes ds. technicznych","ZarzadKasa":"Wiceprezes ds. finansów","ZarzadLogist":"Wiceprezes ds. logistyki","Lider":"Lider","marketingLead":"PR i Marketing","SilnikiLead":"Silniki","StrukturaLead":"Struktura","OdzyskLead":"Odzysk","GSLead":"Ground Support","PayloadLead":"Payload","AreoLead":"Aerodynamika","BizLead":"Biznes","EleLead":"Elektronika i Software","ACS":"Sterowanie","BuisnessLead":"Biznes","PMR8":"Menadżer projektu R8","PMR9":"Menadżer projektu R9","PMGniazdo":"Menadżer projektu Gniazdo","PMRnD":"Menadżer projektu ds. badań i rozwoju","LeadEle":"Lider elektroniki i oprogramowania","LeadGS":"Lider wsparcia naziemnego","LeadLiquid":"Lider napędów ciekłych","LeadStruct":"Lider struktury","LeadRecovery":"Lider odzysku","LeadPayload":"Lider ładunku badawczego","LeadControl":"Lider sterowania","LeadASTRA":"Lider projektu ASTRA","LeadHybrid":"Lider napędów hybrydowych","LeadAero":"Lider aerodynamiki","LeadMarketing":"Lider marketingu","LeadBiz":"Lider biznesu","LeadPoliEnt":"Lider PoliEntertainment"},"teamProjectRoles":{"MACKI":"M.A.C.K.I","Hybrid":"Hybrydy","Astrum":"Astrum Deluge","ASTRA":"ASTRA","RamJet":"RamJet"},"teamProject":{"MACKI":"M.A.C.K.I","Hybrid":"Hybrydy","Astrum":"Astrum Deluge","ASTRA":"ASTRA","RamJet":"RamJet"},"newsletterAssetsPage":{"header":"ZASOBY NEWSLETTERA","intro":"","urlLabel":"Adres URL","copyUrl":"Kopiuj URL","copyHtml":"Kopiuj HTML","copied":"Skopiowano","download":"Pobierz"}},"en":{"navbar":{"home":"Home","aboutUs":"About us","awards":"Awards","projects":"Projects","departments":"Departments","team":"Team","joinUs":"Join us","sponsors":"Sponsors","news":"News","contact":"Contact","language":"PL"},"footer":{"mailUs":"EMAIL US!"},"mainPage":{"landingSection":{"title":"PWR IN SPACE","description":"Students Association of the Faculty of Mechanical Engineering at the Wroclaw University of Science and Technology","buttons":{"projects":"CONTACT US","sponsors":"OUR SPONSORS"},"numbers":{"members":"MEMBERS","year":"YEAR OF FOUNDATION","starts":"LAUNCHES"},"beforeRecrutation":"Recruiting starts in:","activeRecrutation":"Join us!","afterRecrutation":"Recruitment ended"},"aboutUs":{"header":"ABOUT US","text":"PWr in Space is a science association that has been active at Wroclaw University of Science and Technology since 2017.\nWe form a team of 115 people who share a common love of rockets, space technology and expanding their knowledge of space. Despite the fact that the club itself operates at the Faculty of Mechanical Engineering, thanks to the interdisciplinary nature of its projects, it brings together students from all over Wroclaw University of Science and Technology. Our main project is the PoliWRocket project - building experimental sounding rockets. We create our constructions on our own - starting from the design phase, through 3D modelling and workshop work, while developing our knowledge and technical skills.So far, we have managed to construct 9 main rockets and make 18 successful flights. Every year we participate in the Spaceport America Cup student rocketry competition in the United States and the European Rocketry Challenge in Portugal to compete against teams from all over the world.","planet1":"CONNECTED","planet2":"BY","planet3":"PASSION"},"ourProjects":{"title":"OUR PROJECTS","rockets":{"R1":{"name":"MICRO","description":"The first rocket created by PWr in Space. The construction was a mix of cardboard with fiberglass for the fuselages and carbon fiber for the fins. The head was created with a 3D printer. The purpose of this rocket was to learn how to make rockets - designing, making and assembling, and for this reason the engine was purchased."},"R2":{"name":"SETKA","description":"Meaning \"A hundred\" in Polish, it was a test rocket designed for cheap and quick testing of components for the larger R3 rocket. The first PWr in Space's engine, \"Engine A,\" with a thrust of 450 N, a length of 354 mm and a diameter of 45 mm, was designed and manufactured for the rocket. Various recovery and electronic systems were tested during the rocket lifespan."},"R3":{"name":"DZIEWIĘĆDZIESIĄTKA DZIEWIĄTKA","description":"The first rocket created for the 2019 Spaceport America Cup competition, the rocket was equipped with \"Engine B\" - hybrid rocket engine with a thrust of 1600 N, whose oxidizer was a nitrous oxide and fuel was a polypropylene. A two-stage recovery system was made, which enabled the rocket to return safely to Earth, allowing the team to take 5th place with an apogee of 4,200 meters. The name translates to \"Ninety Nine\" in Polish."},"R2S":{"name":"BLUE DRAGON","description":"Another test rocket, and a chance for newcomers to learn how to build a rocket from start to completion. The design is based on the R2 rocket, and we managed to utilize unused R3 spare fuselages to create its fuselage. Equipped with a solid fuel engine, the rocket flew at the \"Experimental Rocket Flights\" event organized annually by the Polish Rocket Society."},"R4S":{"name":"LYNX (test rocket)","description":"A test rocket, created for testing modules and solutions for the next R4 rocket. The rocket allowed testing of the ACS active flight control module, as well as the new electronics and recovery system. The rocket made two flights - at the LRE and the Meteor Festival."},"R4":{"name":"LYNX","description":"A rocket with a hybrid engine, \"Engine C,\" powered by nitrous oxide and aluminum epoxy resin. Lynx flew at the European Rocketry Challenge 2021 in Portugal. At an apogee of about 2,700 meters, the team won 2nd place in the 3k Hybrid SRAD category and the \"Best Design\" award for the best design implementation of all the teams at the competition."},"R4V2":{"name":"PINK PANTHER","description":"The rocket was an improvement of its predecessor R4, receiving the same hybrid engine. Previous design flaws were corrected, and solutions were optimized. The rocket competed at the Spaceport America Cup 2022 in New Mexico, where our team won 2nd place in its 10k Hybrid, Liquid&Others category."},"R5":{"name":"AURORA","description":"In Aurora, changes were made to the structure of the rocket and its cylinder. The electronic system was modified as well. On top of that, the main computer was rebuilt, and a brand new 12-meter launcher was created. The rocket participated in the Spaceport America Cup 2023 in New Mexico, where our team won 2nd place in its 10k SRAD Hybrid category."},"R6":{"name":"AETHER","description":"In Aether, the rocket’s recovery system was modified, and its electronics were enhanced with new modules and design improvements. The launch preparation apparatus was also redesigned. Additionally, the methods and components of the aerostructure were optimized. This rocket won second place at the Spaceport America Cup 2024 competition in the 10k SRAD Hyrid/Liquid category, which took place in New Mexico, USA."},"R7":{"name":"TOGETHER","description":"R7 Together is the first bi-liquid rocket developed by PWr in Space. It is powered by the \"Nova\" engine, using ethanol as fuel, nitrous oxide as oxidizer, and nitrogen as pressurizing gas. The project also introduced innovative solutions, including an attitude control system, a compact non-pyrotechnic recovery system, and a mechanism for releasing the rocket from the launch rail at the right moment.\nThe rocket’s design was created together with children supported by the Akademia Przyszłości Foundation. It made its debut at the European Rocketry Challenge 2025, winning 3rd place in the Payload category."},"specs":{"length":"LENGTH","thrust":"THRUST","weight":"WEIGHT","velocity":"VELOCITY"}}},"ourSponsors":{"header":"OUR SPONSORS"}},"contactPage":{"header":"CONTACT","title":"MESSAGE US!","subtitle":"Contact us through our email or social media!","president":"Board President","prPresident":"Business & HR Vice President","findUs":"WHERE TO FIND US?","locations":{"workshop":"Our workshop","location":"Our location"}},"sponsorsPage":{"header":"SPONSORS"},"TeamPage":{"header":"TEAM"},"aboutUsPage":{"header":"ABOUT US","firstParagraph":{"title":"INTRO","subtitle":"OUR STORY","text":"The PWr in Space Scientific Club was founded in 2017, when a dozen people came together with a shared love of space. The first rocket made by the founding team was the R1 Micro, which was just 750 mm and 0.8 kg. In addition to the technical work done in the association, from the beginning the students were keen to participate in conferences, workshops and training sessions, which gave them the opportunity to meet new companies, organisations and their new technological solutions. Thanks to the commitment of the members of the club, it was possible to attract sponsors and encourage them to cooperate. After just two years of arduous work and acquiring the necessary knowledge, we managed to go to the first Spaceport America Cup 2019 competition in the United States, in which we took 5th place. For such a young team, this was a huge accolade. Thus began the club's adventure of competing  against teams from all over the world."},"secondParagraph":{"title":"ABOUT US","subtitle":"WHO WE ARE","text":"Currently, several dozen people are active in PWr in Space with two projects: PoliWRocket and PoliFloater. In them, they make use of modern technologies in software, composite materials, 3D printing and material sintering. The research circle has developed innovative solutions over these several years of activity, which are appreciated by judges at international competitions or companies in the space industry. These include a hybrid engine, a system for actively controlling the trajectory of a rocket in flight or the use of a winder to make rotating solids. Although the association itself is based at the Faculty of Mechanical Engineering, it brings together students from across the Wroclaw University of Science and Technology. Our latest and most ambitious project was the construction of the R5 hybrid rocket, capable of reaching an apogee of 3048 metres (10,000 feet) and carrying a payload of at least 4 kilograms. These numbers are not coincidental and refer to the competition in which the R5 rocket competed and was successful, such as 2nd place at the aforementioned SAC 2023 competition. All modules and components of the rocket, including the engine, critical electronics, launch structure or recovery module, were carefully designed and manufactured by us."},"numbers":{"firstNumber":"MEMBERS","secondNumber":"YEAR OF FOUNDATION","thirdNumber":"LAUNCHES"}},"projects":{"header":"PROJEKTY","firstParagraph":{"title":"LIQUID PROJECT","subtitle":"BI-LIQUID ROCKET ENGINE","text":"","details":"Engine specification: \nFuel: ethanol\nOxidizer: nitrous oxide\nThrust: 3 000 N"},"secondParagraph":{"title":"CELESTIA PROJECT","subtitle":"INTEGRATED SOUNDING ROCKET LAUNCH PLATFORM","text":"","details":"Launch Platform consists of: \n- Launch rail \n- Camera system providing vision of the Launch Platform \n- Mounting for the filling line dissconector \n- Mounting for the filling system"},"numbers":{"firstNumber":"YEARS OF EXEPRIENCE","secondNumber":"ROCKETS BUILT","thirdNumber":"ACTIVE PROJECTS"}},"joinUsPage":{"header":"JOIN US","form":"FORM","recrutationEnds":"Recruitment ends in:"},"ProjectsSection":{"header":"PROJECTS"},"teamDep":{"Zarzad":"Board","PM":"Project Managers","Liderzy":"Leaders","EleSoft":"Electronics & Software","Marketing":"Marketing & PR","GS":"Ground Support","Aero":"Aerodynamics","Struktura":"Structure","Odzysk":"Recovery","Payload":"Payload","Silniki":"Propulsion","ACS":"Control Systems","Buisness":"Business"},"teamRoles":{"ZarzadLead":"President","ZarzadOrg":"Vice President for Organisational Development","ZarzadTech":"Vice President for Technology","ZarzadKasa":"Vice President for Finance","ZarzadLogist":"Vice President for Logistics","Lider":"Leader","marketingLead":"Marketing & PR","SilnikiLead":"Propulsion","StrukturaLead":"Structure","OdzyskLead":"Recovery","GSLead":"Ground Support","PayloadLead":"Payload","AreoLead":"Aerodynamics","BizLead":"Buisness","EleLead":"Electronics & Software","ACS":"Control Systems","BuisnessLead":"Business","PMR8":"R8 Project Manager","PMR9":"R9 Project Manager","PMGniazdo":"Gniazdo Project Manager","PMRnD":"R&D Project Manager","LeadEle":"Electronics and Software Lead","LeadGS":"Ground Support Lead","LeadLiquid":"Liquid Propulsion Lead","LeadStruct":"Structures Lead","LeadRecovery":"Recovery Lead","LeadPayload":"Payload Lead","LeadControl":"Control Systems Lead","LeadASTRA":"ASTRA Project Lead","LeadHybrid":"Hybrid Propulsion Lead","LeadAero":"Aerodynamics Lead","LeadMarketing":"Marketing Lead","LeadBiz":"Business Lead","LeadPoliEnt":"PoliEntertainment Lead"},"teamProject":{"MACKI":"M.A.C.K.I","Hybrid":"Hybrid","Astrum":"Astrum Deluge","ASTRA":"ASTRA","RamJet":"RamJet"},"teamProjectRoles":{"MACKI":"M.A.C.K.I","Hybrid":"Hybrid","Astrum":"Astrum Deluge","ASTRA":"ASTRA","RamJet":"RamJet"},"newsletterAssetsPage":{"header":"NEWSLETTER ASSETS","intro":"","urlLabel":"Hosted URL","copyUrl":"Copy URL","copyHtml":"Copy HTML","copied":"Copied","download":"Download"}}}}</script>
+<script src="alcyone.glb.js"></script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+
+<script>
+{
+const D=JSON.parse(document.getElementById("data").textContent);
+const IMG="img/";
+/* ---------- custom copy, PL / EN ---------- */
+const C={
+ meta1:["Misja 10 · napęd ciekły","Mission 10 · liquid propulsion"],
+ meta2:["Hangar · pl. Grunwaldzki 61","Workshop · pl. Grunwaldzki 61"],
+ load:["Ładowanie modelu","Loading model"],loadFail:["Nie udało się wczytać modelu 3D","Could not load the 3D model"],
+ kicker:["Koło naukowe Politechniki Wrocławskiej · od 2017","Student research club at Wrocław Tech · since 2017"],
+ h1:["Budujemy rakiety, które latają.","We build rockets that fly."],
+ lede:["115 studentów projektuje, laminuje, lutuje i wystrzeliwuje rakiety sondujące. Najnowsza, R8 Alcyone, lata na silniku na paliwo ciekłe własnej konstrukcji.","115 students design, laminate, solder and launch sounding rockets. The newest, R8 Alcyone, flies on a liquid-propellant engine built in-house."],
+ explore:["Obejrzyj Alcyone","Explore Alcyone"],
+ ro1:["ciąg maksymalny","peak thrust"],ro2:["długość","length"],ro3:["masa z paliwem","wet mass"],ro4:["apogeum docelowe","target apogee"],
+ ch1:["Start","Start"],ch2:["Anatomia","Anatomy"],ch3:["Gotowość","Ready"],
+ tH:["Wysokość","Altitude"],tV:["Prędkość","Velocity"],tF:["Ciąg","Thrust"],
+ simnote:["Symulacja poglądowa 1D na danych silnika NOVA, czas przyspieszony","Illustrative 1D simulation on NOVA engine data, sped up"],
+ ph0:["Odliczanie","Countdown"],ph1:["Silnik NOVA pracuje","NOVA engine burning"],ph2:["Lot balistyczny","Coasting"],ph3:["Apogeum · spadochron","Apogee · drogue out"],
+ ready:["R8 Alcyone · gotowa do startu","R8 Alcyone · ready for launch"],fire:["Odpal","Launch"],xray:["Przekrój","Cutaway"],livery:["Okleina","Livery"],fleet:["Cała flota","Whole fleet"],
+ hint:["Przewiń, by zajrzeć do środka · przeciągnij, by obrócić","Scroll to look inside · drag to rotate"],
+ nm:["Nowy Meksyk","New Mexico"],pt:["Portugalia","Portugal"],cz:["Czechy","Czechia"],
+ more:["Więcej o nas","More about us"],
+ fleetLede:["Każda rakieta to osobna misja i lekcja dla następnej. Długości narysowane w skali. Wybierz konstrukcję, by zobaczyć dane.","Every rocket is its own mission and a lesson for the next. Lengths drawn to scale. Pick a rocket to see its data."],
+ sLen:["długość","length"],sThr:["ciąg","thrust"],sMass:["masa","mass"],sVel:["prędkość maks.","max velocity"],cur:["aktualna konstrukcja","current build"],
+ r8name:["ALCYONE","ALCYONE"],
+ r8desc:["Dziesiąta konstrukcja i następczyni R7. Lżejsze, sztywniejsze i bardziej odporne termicznie kompozyty, modułowa budowa z mniejszą liczbą złączy, eksperyment z rurką cieplną na pokładzie. Silnik NOVA na etanolu i podtlenku azotu. Nazwa od najjaśniejszej gwiazdy Plejad.","The tenth build and R7's successor. Lighter, stiffer, more heat-resistant composites, a modular airframe with fewer joints and a heat pipe experiment on board. NOVA engine on ethanol and nitrous oxide. Named after the brightest star of the Pleiades."],
+ r8note:["Długość z modelu CAD, masa z paliwem.","Length from the CAD model, mass with propellant."],
+ lotK:["Profil misji R8","R8 mission profile"],
+ lotH:["Sześć sekund ciągu, trzy kilometry w górę","Six seconds of thrust, three kilometres up"],
+ lotL:['<li><b>T+0 s</b><span><strong>Zapłon NOVA.</strong> Etanol i podtlenek azotu, do 3 600 N ciągu. Tankowanie zdalne ze ściany TITAN i szafy TanWa.</span></li><li><b>T+6 s</b><span><strong>Koniec pracy silnika.</strong> Dalej lot balistyczny, awionika zapisuje dane i nadaje do stacji naziemnej.</span></li><li><b class="apo">Apogeum</b><span><strong>3 000 m.</strong> Otwiera się mały spadochron, eksperyment z rurką cieplną kończy pomiar.</span></li><li><b>400 m</b><span><strong>Spadochron główny.</strong> Rakieta ląduje w całości i wraca do hangaru.</span></li>','<li><b>T+0 s</b><span><strong>NOVA ignition.</strong> Ethanol and nitrous oxide, up to 3,600 N of thrust. Remote fuelling from the TITAN wall and TanWa cabinet.</span></li><li><b>T+6 s</b><span><strong>Burnout.</strong> Ballistic coast while the avionics log data and downlink to the ground station.</span></li><li><b class="apo">Apogee</b><span><strong>3,000 m.</strong> The drogue opens and the heat pipe experiment wraps up.</span></li><li><b>400 m</b><span><strong>Main parachute.</strong> The rocket lands intact and returns to the workshop.</span></li>'],
+ lotN:["Model 1D: ciąg i czas pracy silnika NOVA, ubytek masy, gęstość powietrza zależna od wysokości, wyrzut spadochronu 1 s po apogeum, opadanie ≈25 m/s na pilotującym i ≈6 m/s na głównym. Opór rakiety dobrany do apogeum docelowego 3 000 m. Poglądowo, to nie dane z lotu.","1D model: NOVA thrust and burn time, mass burn-off, altitude-dependent air density, chute ejection 1 s after apogee, ≈25 m/s under drogue and ≈6 m/s under main. Rocket drag tuned to the 3,000 m target apogee. Illustrative, not flight data."],
+ b1:["Napęd","Powered"],b2:["Lot balistyczny","Coast"],b3:["Spadochron pilotujący","Drogue descent"],b4:["Spadochron główny","Main descent"],lgV:["Prędkość pionowa","Vertical speed"],
+ annBurn:["Koniec ciągu · T+6 s","Burnout · T+6 s"],annApo:["Apogeum 3 000 m","Apogee 3,000 m"],annMain:["Spadochron główny · 400 m","Main chute · 400 m"],annLand:["Lądowanie","Landing"],
+ allSp:["Wszyscy sponsorzy","All sponsors"],
+ tlH:["Podium na trzech kontynentach","Podiums on three continents"],
+ recK:["Rekrutacja","Recruitment"],
+ joinBig:['Zbuduj z nami <span>R9</span>','Build <span>R9</span> with us'],
+ joinP:["Nie musisz umieć budować rakiet. Wystarczy, że chcesz się tego nauczyć w hangarze, przy laminacji, przy stanowisku testowym albo przy kodzie. Terminy naboru ogłaszamy na profilach koła.","You don't need to know how to build rockets. You just need to want to learn: in the workshop, at the layup table, on the test stand or in code. Recruitment dates are announced on our socials."],
+ notNow:["Obecnie nie prowadzimy rekrutacji","We are not recruiting at the moment"],
+ spK:["Partnerzy PoliWRocket","PoliWRocket partners"],spK2:["Dla partnerów","For partners"],
+ spH:["Twoje logo leci na 3&nbsp;000&nbsp;metrów","Your logo flies to 3,000&nbsp;metres"],
+ spP:["Partnerzy koła trafiają na okleinę rakiety, na starty w Portugalii i USA oraz do relacji z każdej misji. W zamian dostajemy materiały, narzędzia, oprogramowanie i wiedzę, bez których żadna konstrukcja by nie poleciała.","Partners go on the rocket's livery, to launches in Portugal and the USA and into coverage of every mission. In return we get the materials, tools, software and know-how without which nothing would fly."],
+ spCta:["Porozmawiajmy o partnerstwie","Let's talk partnership"],
+ openMap:["Otwórz w Mapach Google","Open in Google Maps"],
+ open:["Otwórz plik","Open file"],
+ fine:['Developed and maintained with ❤️ by <a href="https://solvro.pwr.edu.pl/">KN Solvro</a>','Developed and maintained with ❤️ by <a href="https://solvro.pwr.edu.pl/">KN Solvro</a>']
+};
+const SECT=[
+ [.93,["Owiewka","Nose cone"],["Kompozyt z hangaru","Built in-house"],["Głowica, korpusy i lotki laminowane na miejscu z włókien syntetycznych i żywicy epoksydowej.","Nose cone, airframe and fins laminated on site from synthetic fibre and epoxy."]],
+ [.80,["Ładunek","Payload"],["Rurka cieplna","Heat pipe"],["Eksperyment heat pipe w nowej, lżejszej i sztywniejszej obudowie, odpornej na wibracje.","Heat pipe experiment in a new, lighter and stiffer housing that shrugs off vibration."]],
+ [.70,["Awionika","Avionics"],["Komputer lotu","Flight computer"],["Sterowanie lotem, zapis danych i łączność ze stacją naziemną.","Flight control, data logging and the link to the ground station."]],
+ [.60,["Odzysk","Recovery"],["Dwa spadochrony","Two parachutes"],["Mały w apogeum, główny na około 400 m. Rakieta wraca do hangaru w całości.","A drogue at apogee, the main at about 400 m. The rocket comes home in one piece."]],
+ [.42,["Utleniacz","Oxidiser"],["Zbiornik N₂O","N₂O tank"],["Podtlenek azotu tankowany zdalnie ze ściany TITAN, sterowanej z szafy TanWa.","Nitrous oxide loaded remotely from the TITAN wall, controlled from the TanWa cabinet."]],
+ [.24,["Paliwo","Fuel"],["Zbiornik etanolu","Ethanol tank"],["Etanol doprężany azotem, ten sam układ co w R7 Together.","Nitrogen-pressurised ethanol, the same layout as R7 Together."]],
+ [.07,["Napęd","Propulsion"],["Silnik NOVA","NOVA engine"],["Do 3 600 N ciągu, średnio około 3 000 N przez 6 sekund.","Up to 3,600 N of thrust, about 3,000 N on average for 6 seconds."]]
+];
+const TL=[
+ ["2017",["Powstaje PWr in Space","PWr in Space is founded"],["Wydział Mechaniczny PWr","Faculty of Mechanical Engineering"],["Pierwsza rakieta, R1 Micro, uczy zespół całego procesu: od projektu po start.","The first rocket, R1 Micro, teaches the team the whole process, from design to launch."]],
+ ["2019",["Spaceport America Cup","Spaceport America Cup"],["Nowy Meksyk, USA · R3","New Mexico, USA · R3"],["<span class=p>5. miejsce</span> w debiucie, apogeum 4 200 m.","<span class=p>5th place</span> on debut, 4,200 m apogee."]],
+ ["2021",["European Rocketry Challenge","European Rocketry Challenge"],["Portugalia · R4 Lynx","Portugal · R4 Lynx"],["<span class=p>2. miejsce</span> w 3k Hybrid SRAD i nagroda Best Design.","<span class=p>2nd place</span> in 3k Hybrid SRAD and the Best Design award."]],
+ ["2022",["Spaceport America Cup","Spaceport America Cup"],["USA · R4V2 Pink Panther","USA · R4V2 Pink Panther"],["<span class=p>2. miejsce</span> w 10k Hybrid, Liquid & Others.","<span class=p>2nd place</span> in 10k Hybrid, Liquid & Others."]],
+ ["2023",["Spaceport America Cup","Spaceport America Cup"],["USA · R5 Aurora","USA · R5 Aurora"],["<span class=p>2. miejsce</span> w 10k SRAD Hybrid.","<span class=p>2nd place</span> in 10k SRAD Hybrid."]],
+ ["2024",["Spaceport America Cup i EuRoC","Spaceport America Cup and EuRoC"],["USA · Portugalia · R6 Aether","USA · Portugal · R6 Aether"],["<span class=p>2. miejsce</span> w 10k SRAD Hybrid/Liquid i 2. nagroda Team Spirit w USA, <span class=p>2. miejsce</span> w Portugalii.","<span class=p>2nd place</span> in 10k SRAD Hybrid/Liquid and 2nd Team Spirit award in the USA, <span class=p>2nd place</span> in Portugal."]],
+ ["2025",["EuRoC i Czech Rocket Challenge","EuRoC and Czech Rocket Challenge"],["Portugalia · Czechy · R7 Together","Portugal · Czechia · R7 Together"],["<span class=p>3. miejsce</span> w kategorii Payload na EuRoC, <span class=p>1. miejsce</span> w Czechach.","<span class=p>3rd place</span> in Payload at EuRoC, <span class=p>1st place</span> in Czechia."]],
+ ["2026",["FAR-OUT","FAR-OUT"],["Pustynia Mojave, USA · R7 Together","Mojave Desert, USA · R7 Together"],["30 maja R7 startuje jako pierwsza polska studencka rakieta na paliwo ciekłe na międzynarodowych zawodach: <span class=p>2. miejsce</span> w kategorii 3–15 tys. stóp i 4 nagrody dodatkowe. Latem <span class=p>Best Report</span> na Czech Rocket Challenge.","On 30 May R7 becomes the first Polish student liquid rocket to fly at an international competition: <span class=p>2nd place</span> in the 3–15k ft category and 4 more awards. In summer, <span class=p>Best Report</span> at Czech Rocket Challenge."]]
+];
+const DEPS=[["Propulsion",["Silniki hybrydowe i ciekłe, testy statyczne, NOVA.","Hybrid and liquid engines, static fires, NOVA."]],["Aerostructure",["Korpusy, lotki i głowice z kompozytów, laminacja.","Composite airframes, fins and nose cones."]],["Electronics & Software",["Awionika, PCB w Altium, firmware na ESP-IDF i STM32.","Avionics, PCBs in Altium, firmware on ESP-IDF and STM32."]],["Recovery",["Spadochrony i systemy odzysku bez pirotechniki.","Parachutes and pyro-free recovery."]],["Ground Support",["Tankowanie zdalne, TITAN, TanWa, wyrzutnia.","Remote fuelling, TITAN, TanWa, launch rail."]],["Payload",["Eksperymenty naukowe na pokładzie.","Science experiments on board."]],["ACS",["Aktywna kontrola lotu i trajektorii.","Active flight and trajectory control."]],["Aerodynamics",["Symulacje CFD w ANSYS.","CFD in ANSYS."]],["PoliFloater",["Drugi projekt koła obok PoliWRocket.","The club's second project next to PoliWRocket."]],["PR & Marketing",["Treści, zdjęcia, film i relacje z misji.","Content, photo, film and mission coverage."]]];
+const OFFER=[[["Logo na okleinie","Logo on the livery"],["Na rakiecie, która startuje na międzynarodowych zawodach.","On a rocket that flies at international competitions."]],[["Dostęp do talentów","Access to talent"],["Inżynierowie, którzy znają kompozyty, napędy i elektronikę.","Engineers who know composites, propulsion and electronics."]],[["Test w locie","Flight testing"],["Wasz komponent sprawdzony w realnych przeciążeniach.","Your component proven under real loads."]],[["Wydarzenia","Events"],["Premiery rakiet, pokazy i warsztaty z partnerami.","Rocket premieres, demos and workshops with partners."]]];
+const ROCKETS=[["R1","750 MM","210 N","0.8 KG","120 M/S","r1"],["R2","1900 MM","450 N","5.5 KG","160 M/S","r2"],["R3","3000 MM","1600 N","20 KG","260 M/S","r3"],["R2S","2500 MM","1500 N","10 KG","300 M/S","r2s"],["R4S","2600 MM","1500 N","15 KG","130 M/S","r4"],["R4","4000 MM","2500 N","35 KG","272 M/S","r4"],["R4V2","4007 MM","2550 N","36 KG","240 M/S","r4v2"],["R5","4110 MM","1241 N","31.21 KG","152.3 M/S","r5"],["R6","3840 MM","2400 N","29.50 KG","224.0 M/S","r6"],["R7","4580 MM","3600 N","57.16 KG","258 M/S","r7"],["R8","4750 MM","3600 N","52 KG","—","r8"]];
+const REC={season:true,start:Date.UTC(2026,9,1,0,0,0),end:Date.UTC(2026,10,8,22,59,0),form:"https://forms.gle/buQbMmCXqQzTiVTu7"};
+const SOC=[["Facebook","https://www.facebook.com/pwrinspace",'<path d="M14 8h3V4h-3c-2.8 0-4 1.7-4 4.3V10H7v4h3v8h4v-8h3l1-4h-4V8.6c0-.4.3-.6.6-.6Z" fill="currentColor"/>'],["Instagram","https://www.instagram.com/pwrinspace/",'<rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor"/>'],["LinkedIn","https://www.linkedin.com/company/pwr-in-space/",'<path d="M4 9h3.5v11H4zM5.7 3.5a2 2 0 1 1 0 4 2 2 0 0 1 0-4ZM10 9h3.3v1.6c.5-.9 1.7-1.9 3.5-1.9 3.6 0 4.2 2.3 4.2 5.4V20h-3.5v-5.2c0-1.3 0-2.9-1.8-2.9s-2.1 1.4-2.1 2.8V20H10z" fill="currentColor"/>'],["TikTok","https://www.tiktok.com/@pwrinspace",'<path d="M15 3c.4 2.3 1.8 3.8 4 4v3.2c-1.5 0-2.9-.5-4-1.3V15a6 6 0 1 1-6-6v3.3a2.7 2.7 0 1 0 2.7 2.7V3z" fill="currentColor"/>'],["YouTube","https://www.youtube.com/@poliwrocket1294",'<path d="M21.6 7.2a2.7 2.7 0 0 0-1.9-1.9C18 4.8 12 4.8 12 4.8s-6 0-7.7.5a2.7 2.7 0 0 0-1.9 1.9C2 8.9 2 12 2 12s0 3.1.4 4.8a2.7 2.7 0 0 0 1.9 1.9c1.7.5 7.7.5 7.7.5s6 0 7.7-.5a2.7 2.7 0 0 0 1.9-1.9c.4-1.7.4-4.8.4-4.8s0-3.1-.4-4.8ZM10 15V9l5.2 3Z" fill="currentColor"/>'],["E-mail","mailto:pwrinspace@pwr.edu.pl",'<rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m3.5 6 8.5 7 8.5-7" fill="none" stroke="currentColor" stroke-width="1.8"/>']];
+const ROUTES=[["home","home"],["about-us","aboutUs"],["team","team"],["projects","projects"],["join-us","joinUs"],["sponsors","sponsors"],["contact","contact"]];
+const VIEWS=ROUTES.map(r=>r[0]).concat("newsletter-assets");
+
+let lang="pl";try{const s=localStorage.getItem("pis-lang");if(s==="en"||s==="pl")lang=s}catch(e){}
+const li=()=>lang==="pl"?0:1;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const get=(o,p)=>p.split(".").reduce((a,k)=>a&&a[k],o);
+function t(key){
+  if(key.startsWith("c.")){const v=C[key.slice(2)];return v?v[li()]:key}
+  if(key.startsWith("L.")){const p=key.slice(2);const v=get(D.L[lang],p);return v!=null?v:(get(D.L.pl,p)??"")}
+  return key;
+}
+const svg=(path,vb="0 0 24 24")=>`<svg viewBox="${vb}" aria-hidden="true">${path}</svg>`;
+const initials=n=>n.split(/\s+/).map(w=>w[0]).slice(0,2).join("").toUpperCase();
+const sciName=k=>get(D.L[lang],k)||k;
+window.PIS={t,C,SECT,li:()=>li()};
+
+/* ---------- renderers ---------- */
+function renderStatic(){
+  document.documentElement.lang=lang;
+  document.querySelectorAll("[data-t]").forEach(el=>{el.textContent=t(el.dataset.t)});
+  document.querySelectorAll("[data-th]").forEach(el=>{el.innerHTML=t(el.dataset.th)});
+  document.querySelectorAll("[data-paras]").forEach(el=>{el.innerHTML=String(t(el.dataset.paras)).split("\n").filter(Boolean).map(p=>`<p>${esc(p)}</p>`).join("")});
+  document.getElementById("lang").textContent=t("L.navbar.language");
+  document.getElementById("lang").setAttribute("aria-label",lang==="pl"?"Switch to English":"Przełącz na polski");
+  const nav=ROUTES.map(r=>`<a href="#${r[0]}" data-r="${r[0]}">${esc(t("L.navbar."+r[1]))}</a>`).join("");
+  document.getElementById("links").innerHTML=nav;
+  document.getElementById("fnav").innerHTML=ROUTES.map(r=>`<li><a href="#${r[0]}">${esc(t("L.navbar."+r[1]))}</a></li>`).join("");
+  const soc=SOC.map(s=>`<a class="ico" href="${s[1]}" aria-label="${s[0]}">${svg(s[2])}</a>`).join("");
+  document.getElementById("menu").innerHTML=nav+`<div class="soc">${soc}</div>`;
+  document.getElementById("side").innerHTML=SOC.slice(0,3).map(s=>`<a class="ico" href="${s[1]}" aria-label="${s[0]}">${svg(s[2])}</a>`).join("");
+  document.getElementById("fsoc").innerHTML=soc;
+  document.querySelectorAll(".apo").forEach(el=>{if(window.__SIM)el.textContent="T+"+Math.round(window.__SIM.apo.t)+" s"});
+  renderAbout();renderTeam();renderProjects();renderJoin();renderSponsors();renderContact();renderNL();
+  document.querySelectorAll("[data-fleet]").forEach(drawFleet);
+  markNav();
+  if(window.drawProf)window.drawProf();
+  window.dispatchEvent(new Event("pis-lang"));
+}
+function renderAbout(){
+  const A=D.L[lang].aboutUsPage,imgs=["about1.webp","about2.webp"];
+  document.getElementById("aboutParas").innerHTML=["firstParagraph","secondParagraph"].map((k,i)=>`<div class="split${i%2?" rev":""}"><div><div class="mono">${esc(A[k].title)}</div><h2>${esc(A[k].subtitle)}</h2>${A[k].text.split("\n").map(p=>`<p>${esc(p)}</p>`).join("")}</div><div class="ph"><img src="${IMG}p/${imgs[i]}" alt="PWr in Space crew" loading="lazy"></div></div>`).join("");
+  document.getElementById("tl").innerHTML=TL.map(r=>`<article><div class="y">${r[0]}</div><h3>${esc(r[1][li()])}<small>${esc(r[2][li()])}</small></h3><p>${r[3][li()]}</p></article>`).join("");
+}
+function memCard(m){
+  return `<div class="mem"><div class="pic">${m[2]?`<img src="${IMG}t/${m[2]}.webp" alt="" loading="lazy">`:esc(initials(m[0]))}</div><b>${esc(m[0])}</b><span>${esc(sciName(m[1]))}</span></div>`;
+}
+function renderTeam(){
+  const deps=D.team.filter(d=>d[1].length);
+  document.getElementById("chips").innerHTML=deps.map((d,i)=>`<button type="button" data-go="dep${i}">${esc(sciName(d[0]))}</button>`).join("");
+  document.getElementById("teamList").innerHTML=deps.map((d,i)=>`<section class="dep" id="dep${i}"><h2>${esc(sciName(d[0]))}<small>${d[1].length}</small></h2><div class="grid">${d[1].map(memCard).join("")}</div></section>`).join("");
+  document.getElementById("teamProj").innerHTML=D.tproj.filter(d=>d[1].length).map(d=>`<section class="dep"><h2>${esc(sciName(d[0]))}<small>${d[1].length}</small></h2><div class="grid">${d[1].map(memCard).join("")}</div></section>`).join("");
+}
+document.getElementById("chips").addEventListener("click",e=>{const b=e.target.closest("[data-go]");if(b)document.getElementById(b.dataset.go).scrollIntoView({behavior:"smooth"})});
+function renderProjects(){
+  const P=D.L[lang].projects,im=[["liquid1.webp","liquid2.webp","Liquid engine"],["celestia1.webp","celestia2.webp","Launch rail Celestia"]];
+  document.getElementById("projParas").innerHTML=["firstParagraph","secondParagraph"].map((k,i)=>`<div class="split${i%2?" rev":""}"><div><div class="mono">${esc(P[k].title)}</div><h2>${esc(P[k].subtitle)}</h2>${P[k].text.split("\n").map(p=>`<p>${esc(p)}</p>`).join("")}<div class="spec"><pre>${esc(P[k].details)}</pre><img src="${IMG}p/${im[i][1]}" alt="${im[i][2]}" loading="lazy"></div></div><div class="ph"><img src="${IMG}p/${im[i][0]}" alt="${im[i][2]}" loading="lazy"></div></div>`).join("");
+  document.getElementById("yrs").textContent=new Date().getFullYear()-2017;
+}
+function recState(){
+  const now=Date.now();
+  if(!REC.season)return null;
+  if(now<REC.start)return {k:"before",to:REC.start};
+  if(now<REC.end)return {k:"active",to:REC.end};
+  return {k:"after",to:0};
+}
+const pad2=n=>String(Math.max(0,n)).padStart(2,"0");
+function clockStr(to){const d=Math.max(0,to-Date.now());return [Math.floor(d/864e5),Math.floor(d/36e5)%24,Math.floor(d/6e4)%60,Math.floor(d/1e3)%60].map(pad2).join(":")}
+function renderJoin(){
+  const s=recState(),el=document.getElementById("recState");
+  if(s&&s.k==="active"){
+    el.innerHTML=`<div class="mono">${esc(t("L.joinUsPage.recrutationEnds"))}</div><div class="clock" data-clock="${s.to}">${clockStr(s.to)}</div><a class="btn solid" style="margin-top:22px" href="${REC.form}">${esc(t("L.joinUsPage.form"))}</a>`;
+  } else el.innerHTML=`<div class="mono">${esc(t("c.recK"))}</div><div class="msg">${esc(t("c.notNow"))}</div>`;
+  document.getElementById("deps").innerHTML=DEPS.map(d=>`<div><h3>${esc(d[0])}</h3><p>${esc(d[1][li()])}</p></div>`).join("");
+  const host=document.querySelector(".cd-host");
+  if(!s){host.innerHTML="";return}
+  const L=D.L[lang].mainPage.landingSection;
+  const title=s.k==="before"?L.beforeRecrutation:s.k==="active"?L.activeRecrutation:L.afterRecrutation;
+  const ttl=s.k==="active"?`<a href="${REC.form}">»${esc(title)}«</a>`:`<span>${esc(title)}</span>`;
+  host.innerHTML=`<div class="cd">${ttl}<b data-clock="${s.to}">${s.to?clockStr(s.to):"00:00:00:00"}</b></div>`;
+}
+setInterval(()=>{document.querySelectorAll("[data-clock]").forEach(el=>{const to=+el.dataset.clock;el.textContent=to?clockStr(to):"00:00:00:00"});const s=recState();if(s&&s.to&&s.to<Date.now())renderJoin()},1000);
+function renderSponsors(){
+  document.querySelectorAll("[data-logos]").forEach(el=>{
+    const n=el.dataset.logos==="all"?D.sp.length:+el.dataset.logos;
+    el.innerHTML=D.sp.slice(0,n).map(s=>{const nm=s.n.replace(/ logo$/i,"");return `<a class="${s.hd?"hd":"hl"}" href="${esc(s.u)}" data-name="${esc(nm)}" aria-label="${esc(nm)}"><span class="lg"><img class="mono" src="${IMG}s2/${esc(s.f2)}" alt="" style="width:${s.w}px" loading="lazy"><img class="col" src="${IMG}s3/${esc(s.f2)}" alt="" style="width:${s.w3}px" loading="lazy"></span></a>`}).join("");
+  });
+  document.getElementById("offer").innerHTML=OFFER.map(o=>`<div><h3>${esc(o[0][li()])}</h3><p>${esc(o[1][li()])}</p></div>`).join("");
+}
+function mapSvg(seed){
+  let s=seed,r=()=>(s=s*16807%2147483647)/2147483647,g="";
+  for(let i=0;i<14;i++){const y=r()*220,x=r()*600;g+=`<path d="M${-20} ${y} Q ${x} ${y+(r()-.5)*90} 640 ${y+(r()-.5)*60}" stroke="rgba(227,230,214,.08)" stroke-width="${1+r()*5}" fill="none"/>`}
+  for(let i=0;i<8;i++){const x=r()*600;g+=`<path d="M${x} -10 Q ${x+(r()-.5)*120} 110 ${x+(r()-.5)*80} 240" stroke="rgba(227,230,214,.07)" stroke-width="${1+r()*4}" fill="none"/>`}
+  g+=`<path d="M-10 ${150+seed%30} C 160 ${120} 300 ${190} 620 ${140}" stroke="rgba(61,155,224,.35)" stroke-width="16" fill="none"/>`;
+  return `<svg viewBox="0 0 600 220" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${g}<circle cx="300" cy="104" r="34" fill="rgba(61,155,224,.15)"/><path d="M300 72c-12 0-21 9-21 21 0 16 21 37 21 37s21-21 21-37c0-12-9-21-21-21Z" fill="#3d9be0"/><circle cx="300" cy="93" r="7" fill="#04070c"/></svg>`;
+}
+function renderContact(){
+  const P=D.L[lang].contactPage;
+  const person=(img,title,name,mail,phone)=>`<div class="person"><div class="pic"><img src="${IMG}p/${img}" alt="${esc(name)}" loading="lazy"></div><div class="mono">${esc(title)}</div><h3>${esc(name)}</h3><a href="mailto:${mail}">${mail}</a><a href="tel:${phone.replace(/\s/g,"")}">${phone}</a></div>`;
+  const link=(href,label,ic)=>`<a class="clink" href="${href}">${svg(ic)}<span>${esc(label)}</span></a>`;
+  document.getElementById("ct").innerHTML=person("pr.webp",P.prPresident,"Radosław Pogodziński","pograd024@gmail.com","+48 692 805 489")+
+   `<div class="mid"><h2>${esc(P.title)}</h2><p>${esc(P.subtitle)}</p>${link("mailto:pwrinspace@pwr.edu.pl","pwrinspace@pwr.edu.pl",SOC[5][2])}${link(SOC[0][1],"PWr in Space",SOC[0][2])}${link(SOC[1][1],"@pwrinspace",SOC[1][2])}${link(SOC[2][1],"PWr in Space",SOC[2][2])}</div>`+
+   person("ceo.webp",P.president,"Oliwia Opoń","oliwia.magdalena.opon@gmail.com","+48 530 226 910");
+  const locs=[["workshop",["plac Grunwaldzki 61","50-366 Wrocław","Akademik T-3","„Straszny Dwór”"],"plac+Grunwaldzki+61,+Wrocław"],["location",["ul. Łukasiewicza 5/7","50-370 Wrocław","Wydział Mechaniczny","Politechnika Wrocławska"],"ul.+Łukasiewicza+5/7,+Wrocław"]];
+  document.getElementById("locs").innerHTML=locs.map((l,i)=>`<div class="loc"><div class="map">${mapSvg(7+i*13)}</div><div class="in"><h3>${esc(P.locations[l[0]])}</h3><p>${l[1].map(esc).join("<br>")}</p><a class="btn" href="https://www.google.com/maps/search/?api=1&query=${l[2]}">${esc(t("c.openMap"))}</a></div></div>`).join("");
+}
+function renderNL(){
+  const N=D.L[lang].newsletterAssetsPage;
+  const abs=f=>new URL(IMG+"n/"+f,location.href).href;
+  document.getElementById("na").innerHTML=D.nl.map(a=>`<article><div class="im"><img src="${IMG}n/${esc(a.f)}" alt="${esc(a.alt)}" loading="lazy"></div><div class="in"><b>${esc(a.orig)}</b><label>${esc(N.urlLabel)}<input id="na-${esc(a.id)}" type="text" readonly value="${esc(abs(a.f))}"></label><div class="row"><button class="btn" type="button" data-copy="url" data-id="${esc(a.id)}">${esc(N.copyUrl)}</button><button class="btn" type="button" data-copy="html" data-id="${esc(a.id)}">${esc(N.copyHtml)}</button><a class="btn" href="${IMG}n/${esc(a.f)}">${esc(t("c.open"))}</a></div></div></article>`).join("");
+}
+document.getElementById("na").addEventListener("focusin",e=>{if(e.target.tagName==="INPUT")e.target.select()});
+document.getElementById("na").addEventListener("click",async e=>{
+  const b=e.target.closest("[data-copy]");if(!b)return;
+  const a=D.nl.find(x=>x.id===b.dataset.id),url=new URL(IMG+"n/"+a.f,location.href).href;
+  const txt=b.dataset.copy==="url"?url:`<img src="${url}" alt="${a.alt}" width="600" style="display:block;width:100%;max-width:600px;height:auto;border:0;" />`;
+  const N=D.L[lang].newsletterAssetsPage,orig=b.textContent;
+  try{await navigator.clipboard.writeText(txt);b.textContent=N.copied}catch(err){const i=document.getElementById("na-"+a.id);i.value=txt;i.select();b.textContent="Ctrl+C"}
+  setTimeout(()=>{b.textContent=orig},2000);
+});
+
+/* ---------- fleet ---------- */
+const fleetSel=new WeakMap();
+function centerFleet(host,smooth){const ln=host.querySelector(".lineup"),b=ln&&ln.querySelector(".rk.on");if(!b||ln.scrollWidth<=ln.clientWidth)return;const x=b.offsetLeft-ln.clientWidth/2+b.offsetWidth/2;if(smooth)ln.scrollTo({left:x,behavior:"smooth"});else ln.scrollLeft=x}
+addEventListener("pis-route",()=>document.querySelectorAll(".view.on [data-fleet]").forEach(h=>centerFleet(h,false)));
+function drawFleet(host){
+  const sel=fleetSel.has(host)?fleetSel.get(host):ROCKETS.length-1;
+  const ASP={r1:.1799,r2:.1242,r2s:.1376,r3:.0656,r4:.0886,r4v2:.1035,r5:.0767,r6:.1035,r7:.1036,r8:.0678};
+  let s=`<div class="lineup"><div class="ln" role="listbox" aria-label="${lang==="pl"?"Rakiety":"Rockets"}">`;
+  for(let m=0;m<=4;m++)s+=`<i class="gl${m?"":" g0"}" style="--m:${m}" aria-hidden="true"><span>${m} m</span></i>`;
+  ROCKETS.forEach((r,i)=>{
+    const L=parseFloat(r[1])/1000,on=i===sel;
+    s+=`<button type="button" class="rk${on?" on":""}" data-i="${i}" role="option" tabindex="${on?0:-1}" aria-selected="${on}" aria-label="${esc(r[0])}" style="--L:${L}"><span class="sh" style="aspect-ratio:${ASP[r[5]]}" aria-hidden="true"><span class="sil" style="-webkit-mask-image:url(${IMG}r/${r[5]}.webp);mask-image:url(${IMG}r/${r[5]}.webp)"></span></span><span class="lbl"><b>${r[0]}</b><small>${L.toFixed(2).replace(".",lang==="pl"?",":".")} m</small></span></button>`;
+  });
+  s+="</div></div>";
+  const r=ROCKETS[sel],R=D.L[lang].mainPage.ourProjects.rockets[r[0]];
+  const name=r[0]==="R8"?t("c.r8name"):R.name,desc=r[0]==="R8"?t("c.r8desc"):R.description;
+  const fmt=v=>v.replace(/ ?(MM|KG|M\/S)$/,m=>" "+m.trim().toLowerCase()).replace(/^(\d)(\d{3}) /,"$1 $2 ");
+  s+=`<div class="fdet" aria-live="polite"><div class="img">${r[5]==="r8"?`<img src="${IMG}r/r8.webp" alt="R8 Alcyone">`:`<img src="${IMG}r/${r[5]}.webp" alt="${esc(r[0])}">`}</div><div><div class="yr">${esc(r[0])}${r[0]==="R8"?" · "+esc(t("c.cur")):""}</div><h3>${esc(name)}</h3>${String(desc).split("\n").filter(Boolean).map(p=>`<p>${esc(p)}</p>`).join("")}</div><div><div class="specs"><div><b>${fmt(r[1])}</b><span>${esc(t("c.sLen"))}</span></div><div><b>${fmt(r[2])}</b><span>${esc(t("c.sThr"))}</span></div><div><b>${fmt(r[3])}</b><span>${esc(t("c.sMass"))}</span></div><div><b>${fmt(r[4])}</b><span>${esc(t("c.sVel"))}</span></div></div>${r[0]==="R8"?`<p class="note">${esc(t("c.r8note"))}</p>`:""}</div></div>`;
+  const prevLn=host.querySelector(".lineup"),prevX=prevLn?prevLn.scrollLeft:null;
+  host.innerHTML=s;
+  {const ln=host.querySelector(".lineup");if(prevX!==null&&prevX>0)ln.scrollLeft=prevX;centerFleet(host,prevX!==null&&prevX>0)}
+}
+document.addEventListener("click",e=>{const g=e.target.closest(".rk");if(!g)return;const host=g.closest("[data-fleet]");fleetSel.set(host,+g.dataset.i);drawFleet(host)});
+document.addEventListener("keydown",e=>{const g=e.target.closest&&e.target.closest(".rk");if(!g)return;const host=g.closest("[data-fleet]");let i=+g.dataset.i;
+  if(e.key==="ArrowRight"||e.key==="ArrowLeft"){e.preventDefault();i=(i+(e.key==="ArrowRight"?1:-1)+ROCKETS.length)%ROCKETS.length}else if(e.key!=="Enter"&&e.key!==" ")return;else e.preventDefault();
+  fleetSel.set(host,i);drawFleet(host);host.querySelector(`.rk[data-i="${i}"]`).focus()});
+
+/* ---------- flight profile ---------- */
+/* 1D flight model: NOVA thrust curve, mass burn-off, altitude-dependent air density,
+   ejection 1 s after apogee, drogue (≈25 m/s) and main (≈6 m/s) with inflation time */
+function simulate(Cd){
+  const m0=52,mp=8,burn=6,F0=3600,A=Math.PI*0.0765**2,dt=0.02,g=9.81,out=[];
+  const DROGUE=1.13,MAIN=19.6; /* CdA in m² for ≈25 m/s and ≈6 m/s at sea level with 44 kg */
+  let t=0,h=0,v=0,phase=0;
+  while(t<600){
+    const m=m0-mp*Math.min(t,burn)/burn,F=t<burn?F0*(1-0.33*t/burn):0,rho=1.225*Math.exp(-h/8500);
+    let cda=Cd*A;
+    if(phase>=1){const ts=t-out.apo.t;if(ts>1)cda+=DROGUE*Math.min(1,((ts-1)/1.4)**1.5)}
+    if(phase>=2){const tm=t-out.main.t;cda+=MAIN*Math.min(1,(tm/2.8)**2)}
+    /* vertical gusts once the chutes are out: smooth, deterministic turbulence (m/s) */
+    const w=phase>=1&&t-out.apo.t>1?1.7*Math.sin(.83*t)+1.1*Math.sin(2.1*t+1.3)+.8*Math.sin(.31*t+2.2)+.5*Math.sin(3.7*t+.4):0;
+    const vr=v-w,a=(F-0.5*rho*cda*vr*Math.abs(vr))/m-g;
+    v+=a*dt;h+=v*dt;t+=dt;
+    if(phase===0&&t>burn&&v<=0){phase=1;out.apo={t,h}}
+    if(phase===1&&h<=400){phase=2;out.main={t,h}}
+    if(phase>0&&h<=0){h=0;out.push({t,h,v:0,F:0});out.land={t};break}
+    out.push({t,h,v,F});
+  }
+  return out;
+}
+let lo=0.3,hi=3,SIM;
+for(let i=0;i<30;i++){const c=(lo+hi)/2,s=simulate(c);if(s.apo.h>3000)lo=c;else hi=c;SIM=s}
+SIM.at=tt=>SIM[Math.max(0,Math.min(SIM.length-1,Math.round(tt/.02)-1))];
+window.__SIM=SIM;
+const prof=document.getElementById("prof"),ps=prof.querySelector("svg"),tip=document.getElementById("ptip");let profAnim=false,PX=null;
+window.drawProf=function(){
+  const W=prof.clientWidth,H=prof.clientHeight;if(!W)return;
+  const narrow=W<560,ml=narrow?38:56,mr=narrow?38:58,mt=40,mb=34,tMax=Math.ceil(SIM.land.t/20)*20;
+  const vMax=Math.ceil(Math.max(...SIM.map(p=>Math.abs(p.v)))/50)*50;
+  /* smooth power-scale time axis: the short ascent gets room, the long descent stays readable */
+  const PW=.55,Wp=W-ml-mr;
+  const x=tt=>ml+Wp*Math.pow(Math.max(0,tt)/tMax,PW),y=h=>mt+(H-mt-mb)*(1-h/3300),yv=v=>mt+(H-mt-mb)*(1-v/vMax);
+  const xi=px=>tMax*Math.pow(Math.max(0,Math.min(1,(px-ml)/Wp)),1/PW);
+  PX={x,xi,y,yv,ml,mr,tMax,W,H,mt,mb};
+  const ph=[[0,6,"c.b1"],[6,SIM.apo.t+1,"c.b2"],[SIM.apo.t+1,SIM.main.t,"c.b3"],[SIM.main.t,SIM.land.t,"c.b4"]];
+  let g=ph.map((b,i)=>{const a=x(b[0]),w=x(b[1])-a,lab=t(b[2]);const fits=w>lab.length*6.8+12;return `<rect x="${a}" y="${mt}" width="${w}" height="${H-mt-mb}" fill="${i%2?"rgba(227,230,214,.025)":"rgba(61,155,224,.04)"}"/><line x1="${a}" x2="${a}" y1="${mt-18}" y2="${H-mb}" stroke="rgba(227,230,214,.12)" stroke-dasharray="2 4"/>${fits?`<text x="${a+6}" y="${mt-8}">${esc(lab)}</text>`:""}`}).join("");
+  for(let h=0;h<=3000;h+=1000)g+=`<line x1="${ml}" x2="${W-mr}" y1="${y(h)}" y2="${y(h)}" stroke="rgba(227,230,214,.1)"/><text x="${ml-8}" y="${y(h)+4}" text-anchor="end">${h?(h/1000)+" km":"0"}</text>`;
+  for(let v=0;v<=vMax;v+=100)g+=`<text x="${W-mr+8}" y="${yv(v)+4}" class="vt">${v}</text>`;
+  g+=`<text x="${W-mr+8}" y="${mt-8}" class="vt">m/s</text>`;
+  const tk=narrow?[0,5,15,30,60,120,180]:[0,2,5,10,15,20,30,45,60,90,120,150,180];tk.filter(tt=>tt<=tMax).forEach(tt=>{g+=`<text x="${x(tt)}" y="${H-12}" text-anchor="middle">${tt}${tt===0||tt>=180?" s":""}</text>`});
+  const pts=SIM.filter((p,i)=>p.t<40||i%2===0||i===SIM.length-1);
+  const d="M"+pts.map(p=>`${x(p.t).toFixed(1)},${y(p.h).toFixed(1)}`).join("L");
+  const dv="M"+pts.map(p=>`${x(p.t).toFixed(1)},${yv(Math.abs(p.v)).toFixed(1)}`).join("L");
+  g+=`<path d="${d}L${x(SIM.land.t)},${y(0)}L${x(0)},${y(0)}Z" fill="url(#pg)"/>`;
+  g+=`<path id="pv" d="${dv}" fill="none" stroke="rgba(227,230,214,.45)" stroke-width="1.3" stroke-dasharray="4 4"/>`;
+  g+=`<path id="pl" d="${d}" fill="none" stroke="#3d9be0" stroke-width="2.4" stroke-linejoin="round"/>`;
+  g+=`<path d="M${SIM.filter(p=>p.t<=6).map(p=>`${x(p.t)},${y(p.h)}`).join("L")}" fill="none" stroke="#ff6a2a" stroke-width="3.4" stroke-linecap="round"/>`;
+  const be=SIM.at(6),dr=SIM.at(SIM.apo.t+1.6);
+  const mk=(tt,h,lab,an,dx,dy)=>`<circle cx="${x(tt)}" cy="${y(h)}" r="4.5" fill="#04070c" stroke="#e3e6d6" stroke-width="1.5"/><text class="ann" x="${x(tt)+dx}" y="${y(h)+dy}" text-anchor="${an}">${esc(lab)}</text>`;
+  g+=mk(be.t,be.h,narrow?"T+6 s":t("c.annBurn"),"start",10,4);
+  g+=mk(SIM.apo.t,SIM.apo.h,narrow?"3 000 m":t("c.annApo"),"start",10,-10);
+  g+=narrow?mk(SIM.main.t,400,"400 m","end",-10,-8):mk(SIM.main.t,400,t("c.annMain"),"start",8,-12);
+  g+=mk(SIM.land.t,0,narrow?"":t("c.annLand"),"end",-6,-22);
+  g+=`<g id="hv" style="display:none"><line id="hl" y1="${mt}" y2="${H-mb}" stroke="rgba(227,230,214,.35)"/><circle id="hd" r="5" fill="#3d9be0" stroke="#04070c" stroke-width="2"/><circle id="hdv" r="3.5" fill="#e3e6d6"/></g>`;
+  g+=`<rect id="hz" x="${ml}" y="${mt}" width="${W-ml-mr}" height="${H-mt-mb}" fill="transparent" style="cursor:crosshair"/>`;
+  ps.innerHTML=`<defs><linearGradient id="pg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#3d9be0" stop-opacity=".28"/><stop offset="1" stop-color="#3d9be0" stop-opacity="0"/></linearGradient></defs>${g}`;
+  if(!profAnim&&!matchMedia("(prefers-reduced-motion:reduce)").matches){["#pl","#pv"].forEach(id=>{const el=ps.querySelector(id),L=el.getTotalLength();el.style.strokeDasharray=id==="#pl"?L:"";el.style.strokeDashoffset=L;el.dataset.len=L});prof._len=1}
+};
+function hover(e){
+  if(!PX)return;const r=ps.getBoundingClientRect(),px=e.clientX-r.left;
+  const tt=Math.max(0,Math.min(SIM.land.t,PX.xi(px))),p=SIM.at(tt);
+  const hv=ps.querySelector("#hv");if(!hv)return;hv.style.display="";
+  const X=PX.x(p.t);ps.querySelector("#hl").setAttribute("x1",X);ps.querySelector("#hl").setAttribute("x2",X);
+  const hd=ps.querySelector("#hd");hd.setAttribute("cx",X);hd.setAttribute("cy",PX.y(p.h));
+  const hdv=ps.querySelector("#hdv");hdv.setAttribute("cx",X);hdv.setAttribute("cy",PX.yv(Math.abs(p.v)));
+  const en=lang==="en",f=n=>Math.round(n).toLocaleString(en?"en-GB":"pl-PL");
+  const phase=p.t<6?"c.b1":p.t<SIM.apo.t+1?"c.b2":p.t<SIM.main.t?"c.b3":"c.b4";
+  tip.innerHTML=`<b>T+${p.t.toFixed(1).replace(".",en?".":",")} s</b><span>${esc(t("c.tH"))}</span><i>${f(p.h)} m</i><span>${esc(t("c.lgV"))}</span><i>${f(p.v)} m/s</i><em>${esc(t(phase))}</em>`;
+  tip.style.display="grid";
+  const tw=tip.offsetWidth,left=X+16+tw>PX.W?X-16-tw:X+16;
+  tip.style.transform=`translate(${left}px,${Math.max(PX.mt,PX.y(p.h)-tip.offsetHeight-12)}px)`;
+}
+ps.addEventListener("pointermove",hover);ps.addEventListener("pointerdown",hover);
+ps.addEventListener("pointerleave",()=>{const hv=ps.querySelector("#hv");if(hv)hv.style.display="none";tip.style.display="none"});
+const roProf=new ResizeObserver(()=>window.drawProf());roProf.observe(prof);
+const ioProf=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){profAnim=true;["#pl","#pv"].forEach((id,k)=>{const el=ps.querySelector(id);if(el&&el.dataset.len){el.style.transition=`stroke-dashoffset 2.6s cubic-bezier(.3,.6,.2,1) ${k*.4}s`;el.style.strokeDashoffset=0;if(id==="#pv")setTimeout(()=>{el.style.strokeDasharray="4 4"},3200)}})}},{threshold:.35});
+ioProf.observe(prof);
+
+/* ---------- router ---------- */
+const nav=document.getElementById("nav"),menu=document.getElementById("menu"),burger=document.getElementById("burger");
+function current(){const h=location.hash.slice(1);return VIEWS.includes(h)?h:"home"}
+function markNav(){const r=current();document.querySelectorAll("#links a,#menu a").forEach(a=>{if(a.dataset.r===r)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")})}
+let lastView=null;
+function route(){
+  const r=current();
+  document.querySelectorAll(".view").forEach(v=>v.classList.toggle("on",v.dataset.view===r));
+  document.body.classList.toggle("home",r==="home");
+  nav.classList.toggle("sub",r!=="home");
+  menu.classList.remove("on");burger.setAttribute("aria-expanded","false");nav.classList.remove("open");
+  markNav();
+  if(lastView!==null&&lastView!==r)scrollTo(0,0);
+  lastView=r;
+  document.title=r==="home"?"PWr in Space":(document.querySelector(`.view.on .h1`)?.textContent||"")+" · PWr in Space";
+  reveal();
+  window.dispatchEvent(new Event("pis-route"));
+}
+addEventListener("hashchange",route);
+burger.addEventListener("click",()=>{const o=!menu.classList.contains("on");menu.classList.toggle("on",o);burger.setAttribute("aria-expanded",o);nav.classList.toggle("open",o)});
+menu.addEventListener("click",e=>{if(e.target.closest("a"))menu.classList.remove("on")});
+document.getElementById("lang").addEventListener("click",()=>{lang=lang==="pl"?"en":"pl";try{localStorage.setItem("pis-lang",lang)}catch(e){}renderStatic();route()});
+addEventListener("scroll",()=>nav.classList.toggle("solid",scrollY>25),{passive:true});
+const clk=document.getElementById("clock");
+const tick=()=>{clk.textContent=new Date().toLocaleTimeString("pl-PL",{timeZone:"Europe/Warsaw",hour12:false})};tick();setInterval(tick,1000);
+
+/* reveals + counters */
+const reduce=matchMedia("(prefers-reduced-motion:reduce)").matches;
+let ioRv=null,ioN=null;
+if(!reduce&&"IntersectionObserver" in window){
+  ioRv=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){e.target.classList.remove("pre");ioRv.unobserve(e.target)}},{threshold:.1});
+  ioN=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){const el=e.target,n=+el.dataset.n,s=n>1000?2000:0,t0=performance.now();const f=now=>{const k=Math.min(1,(now-t0)/1400);el.textContent=Math.round(s+(n-s)*(1-(1-k)**3));if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f);ioN.unobserve(el)}},{threshold:.6});
+}
+function reveal(){
+  if(!ioRv)return;
+  document.querySelectorAll(".view.on .rv").forEach(el=>{if(el.dataset.rv)return;el.dataset.rv=1;if(el.getBoundingClientRect().top>innerHeight)el.classList.add("pre");ioRv.observe(el)});
+  document.querySelectorAll(".view.on [data-n]").forEach(el=>{if(el.dataset.nd)return;el.dataset.nd=1;ioN.observe(el)});
+}
+renderStatic();route();
+}
+</script>
+
+<script type="module">
+import * as THREE from "three";
+import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
+import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
+
+const $=id=>document.getElementById(id);
+const P=window.PIS,t=P.t;
+const reduce=matchMedia("(prefers-reduced-motion:reduce)").matches;
+const canvas=$("gl"),stage=$("stage"),wrap=$("alcyone");
+const H=5;
+const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
+const ss=(a,b,v)=>{const x=clamp((v-a)/(b-a));return x*x*(3-2*x)};
+const lerp=(a,b,k)=>a+(b-a)*k;
+canvas.setAttribute("aria-label","R8 Alcyone 3D");
+
+const co=$("callouts");
+function renderCallouts(){co.innerHTML=P.SECT.map(s=>`<div class="co"><i class="ln"></i><i class="dot"></i><div class="k">${s[1][P.li()]}</div><h3>${s[2][P.li()]}</h3><p>${s[3][P.li()]}</p></div>`).join("")}
+renderCallouts();let coEls=[...co.children];
+addEventListener("pis-lang",()=>{renderCallouts();coEls=[...co.children];$("xray").textContent=t(xray?"c.livery":"c.xray")});
+
+const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true,powerPreference:"high-performance"});
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.setClearColor(0x000000,0);
+renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.1;renderer.outputColorSpace=THREE.SRGBColorSpace;
+const scene=new THREE.Scene();
+scene.environment=new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(),0.04).texture;
+const camera=new THREE.PerspectiveCamera(30,1,0.1,400);
+scene.add(new THREE.AmbientLight(0xffffff,.35));
+const key=new THREE.DirectionalLight(0xffffff,2.4);key.position.set(5,6,6);
+const rim=new THREE.DirectionalLight(0x5bc0ff,3.2);rim.position.set(-6,2,-4);
+const fill=new THREE.DirectionalLight(0xffe2c4,.6);fill.position.set(0,-5,6);
+scene.add(key,rim,fill);
+
+const SN=900,sp=new Float32Array(SN*6),sc=new Float32Array(SN*3);
+for(let i=0;i<SN;i++){sc[i*3]=(Math.random()-.5)*90;sc[i*3+1]=(Math.random()-.5)*80;sc[i*3+2]=-12-Math.random()*60}
+const sg=new THREE.BufferGeometry(),sa=new THREE.BufferAttribute(sp,3);sa.setUsage(THREE.DynamicDrawUsage);sg.setAttribute("position",sa);
+const stars=new THREE.LineSegments(sg,new THREE.LineBasicMaterial({color:0xdfe7ff,transparent:true,opacity:.7,blending:THREE.AdditiveBlending,depthWrite:false}));
+stars.frustumCulled=false;scene.add(stars);
+function updStars(shift,streak){for(let i=0;i<SN;i++){let y=sc[i*3+1]-shift;if(y<-40)y+=80;sc[i*3+1]=y;const b=i*6,x=sc[i*3],z=sc[i*3+2],h=streak/2;sp[b]=x;sp[b+1]=y+h;sp[b+2]=z;sp[b+3]=x;sp[b+4]=y-h;sp[b+5]=z}sa.needsUpdate=true}
+updStars(0,.06);
+
+const craft=new THREE.Group(),shaker=new THREE.Group(),pivot=new THREE.Group();
+shaker.add(pivot);craft.add(shaker);scene.add(craft);
+function cone(r,h,c){const g=new THREE.ConeGeometry(r,h,24,1,true);g.rotateX(Math.PI);g.translate(0,-h/2,0);return new THREE.Mesh(g,new THREE.MeshBasicMaterial({color:c,transparent:true,opacity:.85,blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide}))}
+const flame=new THREE.Group();flame.position.y=-H/2;flame.add(cone(.2,2.1,0x38bdf8),cone(.14,1.5,0xfb923c),cone(.08,.9,0xfff2c4));flame.visible=false;shaker.add(flame);
+const eLight=new THREE.PointLight(0xffa851,0,16,2);eLight.position.y=-H/2-.3;shaker.add(eLight);
+
+const PN=160,pp=new Float32Array(PN*3),pv=[],pl=new Float32Array(PN);
+const pgeo=new THREE.BufferGeometry();pgeo.setAttribute("position",new THREE.BufferAttribute(pp,3));pgeo.setAttribute("life",new THREE.BufferAttribute(pl,1));
+const pmat=new THREE.ShaderMaterial({transparent:true,depthWrite:false,uniforms:{uS:{value:400}},
+ vertexShader:`attribute float life;varying float vL;uniform float uS;void main(){vL=life;vec4 mv=modelViewMatrix*vec4(position,1.);gl_PointSize=uS*(.35+1.6*(1.-life))/-mv.z;gl_Position=projectionMatrix*mv;}`,
+ fragmentShader:`varying float vL;void main(){float d=length(gl_PointCoord-.5);float a=smoothstep(.5,.0,d)*vL*.55;if(a<.01)discard;gl_FragColor=vec4(vec3(.78,.8,.84),a);}`});
+const puffs=new THREE.Points(pgeo,pmat);puffs.frustumCulled=false;scene.add(puffs);
+for(let i=0;i<PN;i++){pv.push(new THREE.Vector3());pl[i]=0}
+let pIdx=0;
+function emit(n,y){for(let k=0;k<n;k++){const i=pIdx++%PN,a=Math.random()*Math.PI*2,s=1.2+Math.random()*2.4;pp[i*3]=Math.cos(a)*.2;pp[i*3+1]=y;pp[i*3+2]=Math.sin(a)*.2;pv[i].set(Math.cos(a)*s,Math.random()*.6,Math.sin(a)*s*.6);pl[i]=1}}
+function updPuffs(dt){for(let i=0;i<PN;i++){if(pl[i]<=0)continue;pl[i]-=dt*.32;pv[i].multiplyScalar(1-dt*1.2);pp[i*3]+=pv[i].x*dt;pp[i*3+1]+=pv[i].y*dt;pp[i*3+2]+=pv[i].z*dt;if(pl[i]<0)pl[i]=0}pgeo.attributes.position.needsUpdate=true;pgeo.attributes.life.needsUpdate=true}
+
+let model=null;const skins=[];
+const lp=$("loadp"),lb=$("loadbar");
+new GLTFLoader().load(window.__GLB||"alcyone.glb",g=>{
+  const m=g.scene,box=new THREE.Box3().setFromObject(m),size=box.getSize(new THREE.Vector3()),c=box.getCenter(new THREE.Vector3());
+  m.position.sub(c);const n=new THREE.Group();n.add(m);n.scale.setScalar(H/size.y);
+  m.traverse(o=>{if(o.isMesh&&o.material){if(o.material.name==="okleina")skins.push(o.material);o.material.envMapIntensity=.9}});
+  pivot.add(n);model=n;$("load").style.opacity=0;
+},e=>{if(e.total){const p=Math.round(e.loaded/e.total*100);lp.textContent=p+"%";lb.style.setProperty("--p",p+"%")}else lp.textContent=(e.loaded/1048576).toFixed(1)+" MB"},
+()=>{$("load").textContent=t("c.loadFail")});
+
+let xray=false;
+$("xray").addEventListener("click",e=>{xray=!xray;e.currentTarget.setAttribute("aria-pressed",xray);e.currentTarget.textContent=t(xray?"c.livery":"c.xray");
+  for(const m of skins){m.transparent=xray;m.opacity=xray?.16:1;m.depthWrite=!xray;m.needsUpdate=true}});
+
+let yaw=.55,drag=null,userYaw=0;
+canvas.addEventListener("pointerdown",e=>{drag={x:e.clientX,y:e.clientY,id:e.pointerId,moved:false}});
+addEventListener("pointermove",e=>{if(!drag||e.pointerId!==drag.id)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(!drag.moved&&Math.abs(dy)>Math.abs(dx)&&e.pointerType!=="mouse"){drag=null;return}drag.moved=true;userYaw+=dx*.008;drag.x=e.clientX;drag.y=e.clientY});
+addEventListener("pointerup",()=>{drag=null});
+
+let W=1,Hh=1;
+function resize(){W=stage.clientWidth;Hh=stage.clientHeight;if(!W||!Hh)return;renderer.setSize(W,Hh,false);camera.aspect=W/Hh;camera.updateProjectionMatrix();pmat.uniforms.uS.value=Hh*.9}
+const roStage=new ResizeObserver(resize);roStage.observe(stage);resize();
+
+/* stepped scroll: one gesture = one step while the stage is pinned, free scroll before and after */
+const STEPS=[0,...P.SECT.map(s=>.24+.56*clamp((.92-s[0])/.84)),1];
+let prog=0,shown=0,lastY=scrollY,lastDir=1,snapT=0;
+const range=()=>Math.max(1,wrap.offsetHeight-innerHeight);
+const stepY=i=>Math.round(wrap.offsetTop+STEPS[i]*range());
+function readScroll(){if(!wrap.offsetHeight)return;prog=clamp((scrollY-wrap.offsetTop)/range())}
+const onHome=()=>document.body.classList.contains("home");
+const inStage=()=>{const y=scrollY,t=wrap.offsetTop;return onHome()&&wrap.offsetHeight>0&&y>=t-2&&y<=t+range()+2};
+function nextIdx(dir){const y=scrollY;if(dir>0){for(let i=0;i<STEPS.length;i++)if(stepY(i)>y+4)return i}else{for(let i=STEPS.length-1;i>=0;i--)if(stepY(i)<y-4)return i}return -1}
+function curIdx(){let b=0,d=1e9;STEPS.forEach((s,i)=>{const dd=Math.abs(stepY(i)-scrollY);if(dd<d){d=dd;b=i}});return b}
+function go(i){i=Math.max(0,Math.min(STEPS.length-1,i));tgt=i;scrollTo({top:stepY(i),behavior:"instant"});readScroll()}
+/* where a new gesture starts from: the queued target if we are on it, otherwise the next step in that direction */
+function nextFrom(dir){if(Math.abs(scrollY-stepY(tgt))<=4){const n=tgt+dir;return n>=0&&n<STEPS.length?n:-1}return nextIdx(dir)}
+let tgt=0,gT=0,gAbs=0,gDir=0,gPass=false,stepT=0;
+addEventListener("wheel",e=>{
+  const now=performance.now(),abs=Math.abs(e.deltaY),dir=Math.sign(e.deltaY),gap=now-gT;
+  if(!inStage()||L||abs<1){gT=now;return}
+  const notch=e.deltaMode===1||(abs>=50&&Math.abs(abs-Math.round(abs))<.01&&gap>35);
+  const fresh=gap>160||dir!==gDir||(notch&&now-stepT>90)||(abs>gAbs*1.8&&abs>14&&now-stepT>160);
+  gT=now;gAbs=abs;gDir=dir;
+  if(fresh){
+    const n=nextFrom(dir);
+    gPass=n<0;
+    if(gPass)return; /* first or last step: the page scrolls on */
+    e.preventDefault();go(n);stepT=now;
+  } else if(!gPass) e.preventDefault(); /* rest of the same swipe, incl. inertia */
+},{passive:false});
+let ty=null,tDone=false,tPass=false;
+addEventListener("touchstart",e=>{ty=e.touches[0].clientY;tDone=false;tPass=false},{passive:true});
+addEventListener("touchmove",e=>{
+  if(ty===null||!inStage()||L||tPass)return;
+  const dy=ty-e.touches[0].clientY;
+  if(tDone){e.preventDefault();return}
+  if(Math.abs(dy)<8){e.preventDefault();return}
+  const n=nextFrom(dy>0?1:-1);
+  if(n<0){tPass=true;return}
+  e.preventDefault();
+  if(Math.abs(dy)>22){tDone=true;go(n)}
+},{passive:false});
+addEventListener("touchend",()=>{ty=null},{passive:true});
+addEventListener("keydown",e=>{
+  if(!inStage()||L||e.target.closest&&e.target.closest("input,textarea,select,button,a"))return;
+  const dir={ArrowDown:1,PageDown:1," ":e.shiftKey?-1:1,ArrowUp:-1,PageUp:-1}[e.key];if(!dir)return;
+  const n=nextFrom(dir);if(n<0)return;e.preventDefault();go(n);
+});
+/* landing mid-way (scrollbar, scrolling up from below): settle on the next step */
+addEventListener("scroll",()=>{
+  readScroll();const y=scrollY;if(y!==lastY)lastDir=y>lastY?1:-1;lastY=y;
+  clearTimeout(snapT);
+  snapT=setTimeout(()=>{if(!inStage()||L||performance.now()-gT<220)return;const i=curIdx();if(Math.abs(stepY(i)-scrollY)<=4){tgt=i;return}const n=nextIdx(lastDir);go(n<0?i:n)},160);
+},{passive:true});
+addEventListener("pis-route",()=>{readScroll();shown=prog;tgt=curIdx();resize()});readScroll();shown=prog;tgt=curIdx();
+$("explore").addEventListener("click",()=>go(1));
+const SPEC=[
+ [[["Materiał","Material"],["Kompozyt","Composite"]],[["Wykonanie","Built"],["W hangarze","In-house"]],[["Długość rakiety","Rocket length"],["4 750 mm","4,750 mm"]]],
+ [[["Eksperyment","Experiment"],["Heat pipe","Heat pipe"]],[["Obudowa","Housing"],["Lżejsza","Lighter"]],[["Odporność","Built for"],["Wibracje","Vibration"]]],
+ [[["Zadanie","Role"],["Sterowanie","Flight control"]],[["Dane","Data"],["Zapis + radio","Log + radio"]],[["Łącze","Link"],["Stacja naziemna","Ground station"]]],
+ [[["Spadochrony","Parachutes"],["2","2"]],[["Pilotujący","Drogue"],["Apogeum","Apogee"]],[["Główny","Main"],["≈ 400 m","≈ 400 m"]]],
+ [[["Utleniacz","Oxidiser"],["N₂O","N₂O"]],[["Tankowanie","Fuelling"],["Zdalne","Remote"]],[["Obsługa","Ground kit"],["TITAN + TanWa","TITAN + TanWa"]]],
+ [[["Paliwo","Fuel"],["Etanol","Ethanol"]],[["Doprężanie","Pressurant"],["Azot","Nitrogen"]],[["Układ","Heritage"],["Jak w R7","As on R7"]]],
+ [[["Ciąg maks.","Peak thrust"],["3 600 N","3,600 N"]],[["Ciąg śr.","Avg thrust"],["≈ 3 000 N","≈ 3,000 N"]],[["Czas pracy","Burn time"],["≈ 6 s","≈ 6 s"]]]
+];
+const BND=[1,.87,.76,.65,.52,.33,.16,0]; /* approximate section borders along the rocket, nose = 1 */
+const inspEl=$("insp"),bp=$("bp"),lead=$("lead"),lp1=lead.children[0],lc1=lead.children[1],lc2=lead.children[2];
+let panelSec=-1,swapT=0;
+function drawBP(){
+  const Wb=bp.clientWidth||480,y0=34,hh=16,pad=8,X=f=>pad+f*(Wb-2*pad);
+  let g="";
+  BND.slice(0,-1).forEach((top,i)=>{
+    const a=X(BND[i+1]),b=X(top),cy=y0+hh/2;
+    const d=i===0?`M${a} ${y0}L${b-((b-a)*.18)} ${y0}Q${b} ${cy} ${b} ${cy}Q${b} ${cy} ${b-((b-a)*.18)} ${y0+hh}L${a} ${y0+hh}Z`:`M${a} ${y0}H${b}V${y0+hh}H${a}Z`;
+    g+=`<g class="sg${i===panelSec?" on":""}" data-i="${i}"><path d="${d}"/><rect x="${a}" y="${y0-14}" width="${b-a}" height="${hh+28}" fill="transparent"/>${i===panelSec?`<text x="${(a+b)/2}" y="${y0-10}" text-anchor="middle">${P.SECT[i][1][P.li()]}</text>`:""}</g>`;
+  });
+  const fa=X(0),fb=X(.1);
+  g+=`<path d="M${fa+4} ${y0}L${fa-2} ${y0-16}L${fb*0.6+fa*0.4} ${y0-16}L${fb} ${y0}M${fa+4} ${y0+hh}L${fa-2} ${y0+hh+16}L${fb*0.6+fa*0.4} ${y0+hh+16}L${fb} ${y0+hh}" fill="none" stroke="rgba(227,230,214,.4)"/>`;
+  const dy=y0+hh+38;
+  g+=`<path d="M${X(0)} ${dy-6}V${dy+6}M${X(1)} ${dy-6}V${dy+6}M${X(0)} ${dy}H${X(1)}" stroke="rgba(227,230,214,.35)" fill="none"/><text x="${(X(0)+X(1))/2}" y="${dy-6}" text-anchor="middle">4 750 mm</text>`;
+  bp.innerHTML=g;
+}
+bp.addEventListener("click",e=>{const g=e.target.closest(".sg");if(g&&!L)go(+g.dataset.i+1)});
+function fillPanel(i){
+  const li=P.li(),s=P.SECT[i];
+  $("inK").textContent=s[1][li];$("inN").textContent=(i+1)+" / "+P.SECT.length;
+  $("inT").textContent=s[2][li];$("inP").textContent=s[3][li];
+  $("inD").innerHTML=SPEC[i].map(r=>`<div><dt>${r[0][li]}</dt><dd>${r[1][li]}</dd></div>`).join("");
+  drawBP();
+}
+function setPanel(i){
+  if(i===panelSec)return;
+  const first=panelSec<0;panelSec=i;
+  if(first||reduce){fillPanel(i);return}
+  inspEl.classList.add("swap");clearTimeout(swapT);
+  swapT=setTimeout(()=>{fillPanel(panelSec);inspEl.classList.remove("swap")},200);
+}
+setPanel(0);
+addEventListener("pis-lang",()=>{fillPanel(Math.max(0,panelSec))});
+const roBp=new ResizeObserver(()=>drawBP());roBp.observe(bp);
+const chapEl=$("chap"),stepsEl=$("steps");
+function renderChap(){
+  const lbl=[t("c.ch1"),...P.SECT.map(s=>s[1][P.li()]),t("c.ch3")];
+  chapEl.innerHTML=lbl.map((l,i)=>`<button type="button" data-s="${i}">${l}</button>`).join("");
+  stepsEl.innerHTML=STEPS.map(()=>"<i></i>").join("");
+}
+renderChap();addEventListener("pis-lang",renderChap);
+chapEl.addEventListener("click",e=>{const b=e.target.closest("[data-s]");if(b&&!L)go(+b.dataset.s)});
+
+const tm=$("tm"),fire=$("fire"),pad=$("pad"),tT=$("tT"),tH=$("tH"),tV=$("tV"),tF=$("tF"),tP=$("tP");
+let L=null;const SIM=window.__SIM;
+const fmt=n=>Math.round(n).toLocaleString(document.documentElement.lang==="en"?"en-GB":"pl-PL");
+fire.addEventListener("click",()=>{if(L)return;L={t:-2.4,done:false};fire.disabled=true;tm.classList.add("on");stage.classList.add("launch");tP.textContent=t("c.ph0");if(xray)$("xray").click()});
+
+const clock=new THREE.Clock();let vis=true;
+const ioStage=new IntersectionObserver(es=>{vis=es[0].isIntersecting},{threshold:0});ioStage.observe(stage);
+const v3=new THREE.Vector3();
+const hero=$("hero"),bw=$("bigword"),ro=$("readout"),hint=document.querySelector(".hint");let activeStep=-1;
+
+function frame(){
+  requestAnimationFrame(frame);
+  const dt=Math.min(clock.getDelta(),.05),el=clock.elapsedTime;
+  if(!vis||!W)return;
+  shown+=(prog-shown)*(1-Math.exp(-dt*(reduce?30:3.4)));if(Math.abs(prog-shown)<1e-4)shown=prog;
+  const narrow=W<760,p=shown;
+  const out=ss(.03,.15,p),insp=ss(.15,.24,p)*(1-ss(.82,.9,p)),scan=clamp((p-.24)/.56),ready=ss(.86,.96,p);
+  hero.style.opacity=1-out;hero.style.transform=`translateY(${-out*60}px)`;hero.style.pointerEvents=out>.5?"none":"auto";
+  ro.style.opacity=1-out;
+  bw.style.opacity=(1-out*.85)*(1-insp*.9)*.95;bw.style.transform=`translateY(${out*-8}vh) scale(${1+out*.06})`;
+  hint.style.opacity=1-ss(.02,.08,p);
+  pad.classList.toggle("on",ready>.5);
+  {let b=0,d=9;STEPS.forEach((s,i)=>{const dd=Math.abs(s-p);if(dd<d){d=dd;b=i}});if(b!==activeStep){activeStep=b;[...chapEl.children].forEach((c,i)=>c.classList.toggle("on",i===b));[...stepsEl.children].forEach((c,i)=>c.classList.toggle("on",i===b))}}
+  const heroX=narrow?2.05:2.1;
+  craft.position.x=L?0:lerp(heroX,0,Math.max(out,ready));
+  yaw+=reduce?0:dt*(.18+(1-insp)*.12);
+  pivot.rotation.y=yaw+userYaw;
+  if(!L)craft.rotation.z=lerp(-.14,0,Math.max(out,ready));
+  const full=lerp(narrow?20:15,narrow?22:17.5,Math.max(out,ready));
+  const scanY=lerp(H*.42,-H*.42,scan);
+  const camD=lerp(full,narrow?9:7.2,insp);
+  let camY=lerp(narrow?.2:0,scanY,insp);
+  const camX=lerp(0,narrow?.55:-1.6,insp);
+  if(narrow)camY-=ready*1.3;
+  if(!L){camera.position.set(camX,camY+lerp(0,.25,insp),camD);camera.lookAt(camX,camY,0)}
+  let streak=.06,shift=dt*.25;
+  if(L){
+    L.t+=dt;const tt=L.t;
+    if(tt<0){tP.textContent=(document.documentElement.lang==="en"?"T−":"T−")+Math.ceil(-tt);if(Math.random()<.4)emit(2,-H/2)}
+    const ign=ss(0,.35,tt),travel=tt>.6?Math.pow((tt-.6)/3.4,2.3):0;
+    craft.position.y=travel*34;craft.position.z=-travel*26;craft.rotation.z=-travel*.06;pivot.rotation.y+=travel*12;
+    const chase=6*Math.tanh(travel*30/6);
+    camera.position.set(0,chase,full);camera.lookAt(0,chase,0);stars.position.y=chase;
+    const flick=.82+Math.sin(el*43)*.1+Math.sin(el*27)*.08,rum=ign*(1-Math.min(1,travel));
+    shaker.position.set(Math.sin(el*61)*.016*rum,Math.sin(el*83)*.012*rum,0);
+    flame.visible=ign>.01;flame.scale.set(ign*flick,ign*flick*(1+travel*4),ign*flick);eLight.intensity=ign*flick*28;
+    if(tt>0&&tt<1.6)emit(5,-H/2-.2);
+    streak=Math.min(.06+travel*40,1.8);shift=dt*(.25+travel*80);
+    if(tt>=0){
+      const st=Math.min(tt*5,SIM.apo.t),s=SIM[Math.min(SIM.length-1,Math.round(st/.02))];
+      tT.textContent=st.toFixed(1).replace(".",document.documentElement.lang==="en"?".":",")+" s";tH.textContent=fmt(s.h)+" m";tV.textContent=fmt(Math.abs(s.v))+" m/s";tF.textContent=fmt(s.F)+" N";
+      tP.textContent=t(st<6?"c.ph1":st<SIM.apo.t?"c.ph2":"c.ph3");
+      if(st>=SIM.apo.t&&!L.done)L.done=tt;
+    }
+    if(L.done&&tt-L.done>2.4){canvas.style.transition="opacity .5s";canvas.style.opacity=0;
+      if(tt-L.done>3){craft.position.set(0,0,0);craft.rotation.z=0;shaker.position.set(0,0,0);flame.visible=false;eLight.intensity=0;stars.position.y=0;L=null;fire.disabled=false;tm.classList.remove("on");stage.classList.remove("launch");canvas.style.opacity=1}}
+  }
+  updStars(shift,streak);updPuffs(dt);
+  if(model){
+    const wx=craft.position.x,lineW=narrow?28:64;
+    P.SECT.forEach((s,i)=>{
+      const e=coEls[i];if(!e)return;const wy=-H/2+s[0]*H;
+      v3.set(wx,wy,0).project(camera);
+      const sx=(v3.x*.5+.5)*W,sy=(-v3.y*.5+.5)*Hh;
+      const near=Math.exp(-(((camY-wy)/(H*.075))**2));
+      const o=L||!narrow?0:insp*ss(.55,.95,near);
+      const left=!narrow,r=narrow?12:26,ow=e.offsetWidth;
+      const x=left?sx-r-lineW-ow:sx+r+lineW;
+      e.style.opacity=o.toFixed(3);
+      e.style.transform=`translate(${Math.max(8,Math.min(W-ow-8,x))}px,${sy-14}px)`;
+      const ln=e.firstChild,dot=ln.nextSibling;
+      ln.style.width=lineW+"px";ln.style.left=left?ow+"px":(-lineW)+"px";dot.style.left=left?(ow+lineW-4)+"px":(-lineW-4)+"px";
+      e.style.textAlign=left?"right":"left";
+    });
+  }
+  /* desktop spec panel and leader line */
+  if(!narrow&&model){
+    let bi=0,bd=9;for(let i=1;i<=P.SECT.length;i++){const d=Math.abs(STEPS[i]-p);if(d<bd){bd=d;bi=i-1}}
+    setPanel(bi);
+    const vo=insp*(L?0:1);
+    inspEl.style.opacity=vo.toFixed(3);inspEl.classList.toggle("live",vo>.5);
+    const wy=-H/2+P.SECT[bi][0]*H;v3.set(craft.position.x,wy,0).project(camera);
+    const sx=(v3.x*.5+.5)*W,sy=(-v3.y*.5+.5)*Hh;
+    const sr=stage.getBoundingClientRect(),hr=$("inT").getBoundingClientRect();
+    const x0=hr.left-sr.left+Math.min(hr.width+24,inspEl.offsetWidth+24),y0=hr.top-sr.top+hr.height/2;
+    const xe=sx-22,xm=Math.min(xe-40,x0+60);
+    lp1.setAttribute("d",`M${x0} ${y0}H${xm}L${xm+Math.abs(sy-y0)*.0+20} ${sy}H${xe}`);
+    lc1.setAttribute("cx",sx);lc1.setAttribute("cy",sy);lc2.setAttribute("cx",sx);lc2.setAttribute("cy",sy);
+    const near=Math.exp(-(((camY-wy)/(H*.075))**2));
+    lead.style.opacity=(vo*ss(.55,.95,near)).toFixed(3);
+  } else {inspEl.style.opacity=0;lead.style.opacity=0}
+  renderer.render(scene,camera);
+}
+frame();
+</script>
+</body>
+</html>
